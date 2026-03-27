@@ -1,0 +1,121 @@
+/* ============================================
+   CONTACT FORM STYLES - Tách riêng để tránh conflict
+   ============================================ */
+
+/* Form Group */
+.contact-form-modern .contact-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: block;
+}
+
+/* Labels */
+.contact-form-modern .contact-label {
+    display: block !important;
+    margin-bottom: 10px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+    line-height: 1.5 !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    position: static !important;
+}
+
+.contact-form-modern .contact-required {
+    color: #dc3545 !important;
+    margin-left: 3px !important;
+    font-weight: 600 !important;
+}
+
+/* Input Fields */
+.contact-form-modern .contact-input,
+.contact-form-modern .contact-textarea {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    color: #1f2937 !important;
+    background-color: #fff !important;
+    border: 2px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    position: static !important;
+    height: auto !important;
+    font-family: inherit !important;
+}
+
+.contact-form-modern .contact-input::placeholder,
+.contact-form-modern .contact-textarea::placeholder {
+    color: #9ca3af !important;
+    opacity: 1 !important;
+    font-size: 15px !important;
+}
+
+.contact-form-modern .contact-input:hover,
+.contact-form-modern .contact-textarea:hover {
+    border-color: #d1d5db !important;
+}
+
+.contact-form-modern .contact-input:focus,
+.contact-form-modern .contact-textarea:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+    outline: none !important;
+}
+
+.contact-form-modern .contact-textarea {
+    resize: vertical !important;
+    min-height: 120px !important;
+}
+
+/* Error Messages */
+.contact-form-modern .contact-error {
+    display: block !important;
+    margin-top: 6px !important;
+    font-size: 0.875rem !important;
+    color: #dc3545 !important;
+}
+
+/* Submit Button */
+.contact-form-modern .btn-login {
+    margin-top: 20px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    width: 100% !important;
+}
+
+.contact-form-modern .btn-login:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Override conflicting styles từ style.css */
+.contact-form-modern .input-div,
+.contact-form-modern .input-div.one,
+.contact-form-modern .input-div > div,
+.contact-form-modern .lg-lable {
+    all: unset !important;
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    width: auto !important;
+}
+
+.contact-form-modern .input-div:before,
+.contact-form-modern .input-div:after {
+    display: none !important;
+    content: none !important;
+}
+
+.contact-form-modern .input-div > div > input,
+.contact-form-modern .input-div > div > h5 {
+    all: unset !important;
+}

@@ -1,0 +1,106 @@
+@model IEnumerable<FindJob.Models.CompanyImage>
+@{
+    ViewData["Title"] = "Quản lý hình ảnh công ty";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+    var company = ViewBag.Company as FindJob.Models.Company;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Quản lý hình ảnh công ty</h1>
+        @if (company != null)
+        {
+            <span class="text-muted">@company.CompanyName</span>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (company != null)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Upload hình ảnh mới</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="companyId" value="@company.CompanyID" />
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Chọn hình ảnh</label>
+                                <input type="file" name="image" id="image" class="form-control" accept="image/*" required />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <div class="form-check mt-4">
+                                    <input type="checkbox" name="isDefault" id="isDefault" class="form-check-input" />
+                                    <label for="isDefault" class="form-check-label">Đặt làm logo mặc định</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Danh sách hình ảnh (@Model.Count())</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach (var image in Model)
+                    {
+                        <div class="col-md-3 mb-4">
+                            <div class="card">
+                                <img src="@image.ImageURL" class="card-img-top" alt="Company Image" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    @if (image.IsDefault)
+                                    {
+                                        <span class="badge bg-success mb-2">Logo mặc định</span>
+                                    }
+                                    <div class="btn-group w-100" role="group">
+                                        @if (!image.IsDefault)
+                                        {
+                                            <form asp-action="SetDefault" method="post" style="display: inline;">
+                                                <input type="hidden" name="id" value="@image.CompanyImageID" />
+                                                <input type="hidden" name="companyId" value="@company.CompanyID" />
+                                                <button type="submit" class="btn btn-sm btn-warning">
+                                                    <i class="fas fa-star"></i> Đặt mặc định
+                                                </button>
+                                            </form>
+                                        }
+                                        <form asp-action="Delete" method="post" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa hình ảnh này?');">
+                                            <input type="hidden" name="id" value="@image.CompanyImageID" />
+                                            <input type="hidden" name="companyId" value="@company.CompanyID" />
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i> Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (!Model.Any())
+                {
+                    <p class="text-center text-muted">Chưa có hình ảnh nào. Hãy upload hình ảnh cho công ty của bạn.</p>
+                }
+            </div>
+        </div>
+    }
+</div>

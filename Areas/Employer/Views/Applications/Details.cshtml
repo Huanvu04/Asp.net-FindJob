@@ -1,0 +1,172 @@
+@model FindJob.Models.JobApplication
+@{
+    ViewData["Title"] = "Chi tiết hồ sơ";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+            <i class="fas fa-file-alt me-2"></i>Chi tiết hồ sơ ứng viên
+        </h1>
+        <div>
+            @if (Model.ViewStatus == 1)
+            {
+                <span class="badge bg-success me-2">
+                    <i class="fas fa-check me-1"></i>Đã xem
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark me-2">
+                    <i class="fas fa-clock me-1"></i>Chưa xem
+                </span>
+            }
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2"></i>Thông tin ứng viên
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Họ và tên</label>
+                            <p class="h5 mb-0">@Model.Applicant?.FullName</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Email</label>
+                            <p class="mb-0">
+                                <i class="fas fa-envelope me-2 text-secondary"></i>
+                                @Model.Applicant?.Email
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Số điện thoại</label>
+                            <p class="mb-0">
+                                <i class="fas fa-phone me-2 text-secondary"></i>
+                                @Model.Applicant?.PhoneNumber
+                            </p>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.Applicant?.CVFilePath))
+                        {
+                            <div class="col-md-12 mb-3">
+                                <label class="text-muted small">CV/Resume</label>
+                                <div>
+                                    <a href="@Model.Applicant.CVFilePath" target="_blank" class="btn btn-primary">
+                                        <i class="fas fa-file-pdf me-2"></i>Xem CV
+                                    </a>
+                                    <a href="@Model.Applicant.CVFilePath" download class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Tải CV
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-briefcase me-2"></i>Việc làm ứng tuyển
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Tiêu đề</label>
+                        <p class="h5 mb-0">@Model.Job?.JobTitle</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Công ty</label>
+                            <p class="mb-0">
+                                <i class="fas fa-building me-2 text-secondary"></i>
+                                @Model.Job?.Company?.CompanyName
+                            </p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Ngày nộp</label>
+                            <p class="mb-0">
+                                <i class="fas fa-calendar me-2 text-secondary"></i>
+                                @Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.CoverLetter))
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-envelope-open-text me-2"></i>Thư xin việc
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="p-3 bg-light rounded">
+                            @Html.Raw(Model.CoverLetter.Replace("\n", "<br />"))
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Thông tin đơn ứng tuyển
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small">Mã đơn</label>
+                        <p class="mb-0">#@Model.JobApplicationID</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Trạng thái</label>
+                        <div>
+                            @if (Model.ViewStatus == 1)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check me-1"></i>Đã xem CV
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    <i class="fas fa-clock me-1"></i>Chưa xem CV
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small">Ngày nộp</label>
+                        <p class="mb-0">@Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    @if (Model.Job != null)
+                    {
+                        <div class="mb-3">
+                            <label class="text-muted small">Việc làm</label>
+                            <p class="mb-0">
+                                <a asp-controller="Jobs" asp-action="Details" asp-route-id="@Model.Job.JobID" class="text-decoration-none">
+                                    @Model.Job.JobTitle
+                                </a>
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

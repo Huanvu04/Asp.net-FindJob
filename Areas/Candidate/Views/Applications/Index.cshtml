@@ -1,0 +1,126 @@
+@model IEnumerable<FindJob.Models.JobApplication>
+@{
+    ViewData["Title"] = "Hồ sơ đã nộp";
+    Layout = "~/Areas/Candidate/Views/Shared/_Layout.cshtml";
+}
+
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1>
+                <i class="fas fa-file-alt text-gradient"></i>
+                Hồ sơ đã nộp
+            </h1>
+            <p>Danh sách tất cả các đơn ứng tuyển của bạn</p>
+        </div>
+        <a asp-controller="Jobs" asp-action="Index" asp-area="" class="btn-modern btn-modern-primary">
+            <i class="fas fa-search"></i>
+            <span>Tìm việc mới</span>
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="modern-card">
+                <div class="modern-card-header">
+                    <i class="fas fa-list"></i>
+                    <span>Danh sách hồ sơ (@(Model?.Count() ?? 0))</span>
+                </div>
+                <div class="modern-card-body">
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Việc làm</th>
+                                        <th>Công ty</th>
+                                        <th>Địa điểm</th>
+                                        <th>Ngày nộp</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong class="text-primary">@item.Job?.JobTitle</strong>
+                                                @if (item.Job?.Salary != null)
+                                                {
+                                                    <div class="text-secondary small mt-1">
+                                                        <i class="fas fa-money-bill-wave me-1"></i>
+                                                        @item.Job.Salary.SalaryRange
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-building text-secondary me-2"></i>
+                                                    <span>@item.Job?.Company?.CompanyName</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                                    <span>@item.Job?.Location?.LocationName</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-calendar text-info me-2"></i>
+                                                    <span>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (item.ViewStatus == 1)
+                                                {
+                                                    <span class="modern-badge modern-badge-success">
+                                                        <i class="fas fa-check"></i>
+                                                        <span>Đã xem</span>
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="modern-badge modern-badge-warning">
+                                                        <i class="fas fa-clock"></i>
+                                                        <span>Chưa xem</span>
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a asp-action="Details" asp-route-id="@item.JobApplicationID" 
+                                                   class="btn-modern btn-modern-primary btn-modern-sm">
+                                                    <i class="fas fa-eye"></i>
+                                                    <span>Chi tiết</span>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="empty-state-title">Chưa có hồ sơ nào</div>
+                            <div class="empty-state-description">
+                                Bạn chưa nộp hồ sơ ứng tuyển nào. Hãy bắt đầu tìm kiếm việc làm phù hợp với bạn!
+                            </div>
+                            <a asp-controller="Jobs" asp-action="Index" asp-area="" class="btn-modern btn-modern-primary">
+                                <i class="fas fa-search"></i>
+                                <span>Tìm việc ngay</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

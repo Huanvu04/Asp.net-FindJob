@@ -1,0 +1,23 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = "Xóa tin tuyển dụng";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Xóa tin tuyển dụng</h1>
+    <div class="alert alert-warning">Bạn có chắc chắn muốn xóa tin này?</div>
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tiêu đề:</dt>
+                <dd class="col-sm-9">@Model.JobTitle</dd>
+            </dl>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="JobID" />
+                <button type="submit" class="btn btn-danger">Xóa</button>
+                <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>

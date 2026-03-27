@@ -1,0 +1,176 @@
+@model IEnumerable<FindJob.Models.Job>
+@using FindJob.Data
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext _context
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<!-- job board & sidebar section  -->
+<div class="container-fluid jb-wrapper">
+    <div class="container">
+        <div class="row">
+            <!-- job board -->
+            <div class="col-md-8 col-sm-12 col-12">
+                <div class="job-board-wrap">
+                    <h2 class="widget-title">
+                        <span>Tuyển gấp</span>
+                    </h2>
+
+                    <div class="job-group">
+                        @await Html.PartialAsync("_PartialJobNow", Model?.Where(j => j.IsNow && j.IsActive && j.EndDate >= DateTime.Now).Take(5).ToList() ?? new List<FindJob.Models.Job>())
+
+                        <div class="readmorestyle-wrap">
+                            <a href="/Jobs" class="readallstyle reads1">Xem tất cả</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- (end) job board -->
+            <!-- sidebar -->
+            <div class="col-md-4 col-sm-12 col-12 clear-left">
+                <div class="job-sidebar">
+                    <h2 class="widget-title">
+                        <span>Ngành Nghề</span>
+                    </h2>
+                    <div class="catelog-list">
+                        @await Html.PartialAsync("_PartialJobCategory")
+                    </div>
+                </div>
+
+                <div class="job-sidebar">
+                    <div class="sb-banner">
+                        <img src="~/images/adv.jpg" class="advertisement" alt="Advertisement" onerror="this.style.display='none'" />
+                    </div>
+                </div>
+            </div>
+            <!-- (end) sidebar -->
+        </div>
+    </div>
+</div>
+<!-- (end) job board & sidebar section  -->
+
+<div class="clearfix"></div>
+
+<!-- job board v2 -->
+<div class="container-fluid">
+    <div class="container job-board2">
+        <div class="row">
+            <div class="col-md-12 job-board2-wrap-header">
+                <h3>Tin tuyển dụng, việc làm mới nhất</h3>
+            </div>
+            <div class="col-md-12 job-board2-wrap">
+                @await Html.PartialAsync("_PartialJobLatest", Model?.Where(j => j.IsActive && j.EndDate >= DateTime.Now).OrderByDescending(j => j.CreatedDate).Skip(5).Take(10).ToList() ?? new List<FindJob.Models.Job>())
+            </div>
+        </div>
+    </div>
+</div>
+<!-- (end) job board v2 -->
+
+<div class="container-fluid">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="home-ads">
+                    <a href="#">
+                        <img src="~/images/hna.jpg" alt="Advertisement" onerror="this.style.display='none'" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+
+<!-- top employer -->
+<div class="container-fluid">
+    <div class="container top-employer">
+        <div class="row">
+            <div class="col-md-12 top-employer-contain">
+                <div class="header">
+                    <h3>Nhà tuyển dụng hàng đầu</h3>
+                </div>
+                @await Html.PartialAsync("_PartialCompanyLogos")
+            </div>
+        </div>
+    </div>
+</div>
+<!-- (end) top employer -->
+
+<div class="clearfix"></div>
+
+<!-- job-best-salary -->
+<div class="container-fluid">
+    <div class="container job-best-salary">
+        <div class="row">
+            <div class="col-md-12 job-board2-wrap-header job-best-salary-header">
+                <h3><i class="fa fa-briefcase pr-2"></i> Việc làm lương cao</h3>
+            </div>
+        </div>
+        @await Html.PartialAsync("_PartialHighSalaryJobs", Model?.Where(j => j.IsActive && j.EndDate >= DateTime.Now).OrderByDescending(j => j.Salary != null ? j.Salary.SalaryMax : 0).Take(10).ToList() ?? new List<FindJob.Models.Job>())
+    </div>
+</div>
+<!-- (end) job-best-salary -->
+
+<div class="container-fluid">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="home-ads">
+                    <a href="#">
+                        <img src="~/images/hna2.jpg" alt="Advertisement" onerror="this.style.display='none'" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="clearfix"></div>
+
+<!-- news -->
+@await Html.PartialAsync("../News/_PartialNewsHome")
+<!-- (end) news -->
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var owl = $('.owl-carousel');
+            if (typeof $.fn.owlCarousel !== 'undefined') {
+                owl.owlCarousel({
+                    loop: true,
+                    margin: 10,
+                    nav: true,
+                    autoplay: true,
+                    autoplayTimeout: 3000,
+                    autoplayHoverPause: true,
+                    responsiveClass: true,
+                    responsive: {
+                        0: {
+                            items: 2,
+                            nav: true,
+                            slideBy: 2,
+                            dots: false
+                        },
+                        600: {
+                            items: 4,
+                            nav: false,
+                            slideBy: 2,
+                            dots: false
+                        },
+                        1000: {
+                            items: 6,
+                            nav: true,
+                            loop: false,
+                            slideBy: 2
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

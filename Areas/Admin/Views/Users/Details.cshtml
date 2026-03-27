@@ -1,0 +1,158 @@
+@model FindJob.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Chi tiết người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var roles = ViewBag.Roles as List<string> ?? new List<string>();
+    var applicant = ViewBag.Applicant as FindJob.Models.Applicant;
+    var jobsCount = ViewBag.JobsCount ?? 0;
+    var isLocked = Model.LockoutEnabled && Model.LockoutEnd.HasValue && Model.LockoutEnd.Value > DateTimeOffset.UtcNow;
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+            <i class="fas fa-user me-2"></i>Chi tiết người dùng
+        </h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Chỉnh sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Thông tin cơ bản
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Tên đăng nhập:</dt>
+                        <dd class="col-sm-8"><strong>@Model.UserName</strong></dd>
+                        
+                        <dt class="col-sm-4">Email:</dt>
+                        <dd class="col-sm-8">
+                            @Model.Email
+                            @if (Model.EmailConfirmed)
+                            {
+                                <span class="badge bg-success ms-2">
+                                    <i class="fas fa-check-circle"></i> Đã xác nhận
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark ms-2">
+                                    <i class="fas fa-clock"></i> Chưa xác nhận
+                                </span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Số điện thoại:</dt>
+                        <dd class="col-sm-8">@(Model.PhoneNumber ?? "-")</dd>
+                        
+                        <dt class="col-sm-4">Vai trò:</dt>
+                        <dd class="col-sm-8">
+                            @foreach (var role in roles)
+                            {
+                                <span class="badge bg-primary me-1">@role</span>
+                            }
+                            @if (!roles.Any())
+                            {
+                                <span class="text-muted">Chưa có vai trò</span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Trạng thái:</dt>
+                        <dd class="col-sm-8">
+                            @if (isLocked)
+                            {
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-lock"></i> Đã khóa
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> Hoạt động
+                                </span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Ngày tạo:</dt>
+                        <dd class="col-sm-8">@(Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "-")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (applicant != null)
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-tie me-2"></i>Thông tin ứng viên
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Họ và tên:</dt>
+                            <dd class="col-sm-8">@(applicant.FullName ?? "-")</dd>
+                            
+                            <dt class="col-sm-4">Email ứng viên:</dt>
+                            <dd class="col-sm-8">@(applicant.Email ?? "-")</dd>
+                            
+                            <dt class="col-sm-4">Số điện thoại:</dt>
+                            <dd class="col-sm-8">@(applicant.PhoneNumber ?? "-")</dd>
+                            
+                            <dt class="col-sm-4">CV:</dt>
+                            <dd class="col-sm-8">
+                                @if (!string.IsNullOrEmpty(applicant.CVFilePath))
+                                {
+                                    <a href="@applicant.CVFilePath" target="_blank" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-file-pdf"></i> Xem CV
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Chưa có CV</span>
+                                }
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Thống kê
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Việc làm đã đăng:</span>
+                            <strong class="text-primary">@jobsCount</strong>
+                        </div>
+                    </div>
+                    @if (applicant != null)
+                    {
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Hồ sơ đã nộp:</span>
+                                <strong class="text-info">-</strong>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

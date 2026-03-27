@@ -1,0 +1,26 @@
+@model FindJob.Models.Contact
+@{
+    ViewData["Title"] = "Chi tiết liên hệ";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Chi tiết liên hệ</h1>
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Họ tên:</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+                <dt class="col-sm-3">Email:</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+                <dt class="col-sm-3">Website:</dt>
+                <dd class="col-sm-9">@Model.Website</dd>
+                <dt class="col-sm-3">Tin nhắn:</dt>
+                <dd class="col-sm-9">@Model.Message</dd>
+                <dt class="col-sm-3">Ngày gửi:</dt>
+                <dd class="col-sm-9">@(Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</dd>
+            </dl>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+</div>

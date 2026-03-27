@@ -1,0 +1,191 @@
+/* ============================================
+   COMMON STYLES - Sử dụng chung cho toàn bộ website
+   ============================================ */
+
+/* Bỏ gạch chân tất cả links */
+a, a:hover, a:focus, a:active, a:visited {
+    text-decoration: none !important;
+}
+
+/* Header Styling - Nổi bật hơn */
+.fluid-nav {
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tjnav-bar {
+    background: #ffffff !important;
+    padding: 0.75rem 0;
+}
+
+.nav-logo, .nav-logo:hover, .nav-logo:focus {
+    text-decoration: none !important;
+}
+
+.nav-logo span {
+    text-decoration: none !important;
+}
+
+/* Navigation Links - Bỏ gạch chân */
+.nav-link, 
+.nav-link:hover, 
+.nav-link:focus, 
+.nav-link:active,
+.nav-link.active {
+    text-decoration: none !important;
+    color: #1e40af !important; /* Màu xanh đậm để dễ nhìn */
+}
+
+.nav-link.active {
+    color: #2563eb !important;
+    border-bottom: 2px solid #2563eb !important;
+    font-weight: 600 !important;
+}
+
+.nav-link:not(.active) {
+    border-bottom: 2px solid transparent !important;
+}
+
+/* Override cho tn-nav */
+ul.tn-nav li a,
+ul.tn-nav li a:hover,
+ul.tn-nav li a:focus,
+ul.tn-nav li a:active {
+    text-decoration: none !important;
+    border-bottom: 2px solid transparent !important;
+}
+
+/* Footer Links - Bỏ gạch chân */
+.footer-list a, 
+.footer-list a:hover, 
+.footer-list a:focus, 
+.footer-list a:active {
+    text-decoration: none !important;
+}
+
+.footer-contact a, 
+.footer-contact a:hover, 
+.footer-contact a:focus, 
+.footer-contact a:active {
+    text-decoration: none !important;
+}
+
+.copyright-content a, 
+.copyright-content a:hover, 
+.copyright-content a:focus, 
+.copyright-content a:active {
+    text-decoration: none !important;
+}
+
+/* Company Name Links - Bỏ gạch chân */
+.job-company a, 
+.job-company a:hover, 
+.job-company a:focus {
+    text-decoration: none !important;
+}
+
+.top-employer-item .company,
+.top-employer-item .company:hover,
+.top-employer-item .company:focus {
+    text-decoration: none !important;
+}
+
+/* Button Styling */
+.btn-employers {
+    background-color: #2563eb !important;
+    border: 1px solid #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.btn-employers:hover {
+    background-color: #1e40af !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.4);
+    text-decoration: none !important;
+}
+
+.btn-search {
+    background-color: #2563eb !important;
+    border: 1px solid #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+    background-color: #1e40af !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.4);
+}
+
+/* Chat Box Styling */
+#chatBox {
+    transition: all 0.3s ease-in-out;
+    display: none !important; /* Đóng khi mới vào */
+}
+
+#chatIcon {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+    cursor: pointer;
+}
+
+#chatIcon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    background-color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(37, 99, 235, 0.4);
+}
+
+/* Modern Card Styling */
+.job-content,
+.top-employer-item,
+.job-board-wrap,
+.job-sidebar {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Color Variables */
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-light: #3b82f6;
+    --accent-color: #8b5cf6;
+    --success-color: #10b981;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-light: #f9fafb;
+    --border-color: #e5e7eb;
+}

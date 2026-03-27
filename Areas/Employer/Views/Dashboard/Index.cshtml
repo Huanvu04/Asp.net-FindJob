@@ -1,0 +1,86 @@
+@model IEnumerable<FindJob.Models.Job>
+@{
+    ViewData["Title"] = "Dashboard - Nhà tuyển dụng";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Dashboard Nhà tuyển dụng</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số tin đã đăng</h5>
+                    <h2>@ViewBag.Stats.TotalJobs</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tin đang hoạt động</h5>
+                    <h2>@ViewBag.Stats.ActiveJobs</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Số lượng ứng viên nộp hồ sơ</h5>
+                    <h2>@ViewBag.Stats.TotalApplications</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Jobs -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Tin tuyển dụng của tôi</h5>
+            <a asp-controller="Jobs" asp-action="Create" class="btn btn-primary btn-sm">Đăng tin mới</a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Công ty</th>
+                            <th>Địa điểm</th>
+                            <th>Ngày tạo</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in Model)
+                        {
+                            <tr>
+                                <td>@job.JobTitle</td>
+                                <td>@job.Company?.CompanyName</td>
+                                <td>@job.Location?.LocationName</td>
+                                <td>@job.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (job.IsActive && job.IsNow)
+                                    {
+                                        <span class="badge bg-success">Đang hoạt động</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Không hoạt động</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.JobID" class="btn btn-sm btn-primary">Xem</a>
+                                    <a asp-controller="Jobs" asp-action="Edit" asp-route-id="@job.JobID" class="btn btn-sm btn-warning">Sửa</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

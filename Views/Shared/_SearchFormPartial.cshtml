@@ -1,0 +1,128 @@
+@{
+    // Use ViewBag data passed from controller, with fallback to inject if not available
+    var jobCategories = ViewBag.JobCategories as IEnumerable<FindJob.Models.JobCategory>;
+    var locations = ViewBag.Locations as IEnumerable<FindJob.Models.Location>;
+    var salaries = ViewBag.Salaries as IEnumerable<FindJob.Models.Salary>;
+    var positions = ViewBag.Positions as IEnumerable<FindJob.Models.Position>;
+    var skills = ViewBag.Skills as IEnumerable<string>;
+}
+
+<div class="tab-pane stab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+    <form class="bn-search-form" method="get" asp-controller="Jobs" asp-action="Index">
+        <div class="row">
+            <div class="col-md-10 col-sm-12">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="input-group s-input-group">
+                            <input type="text" class="form-control sinput" name="keyword" value="@ViewBag.Keyword" placeholder="Nhập kỹ năng, công việc,..." />
+                            <span><i class="fa fa-search"></i></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="computer-languages" name="categoryId">
+                            <option value="">Tất cả ngành nghề</option>
+                            @if (jobCategories != null)
+                            {
+                                @foreach (var category in jobCategories)
+                                {
+                                    <option value="@category.JobCategoryID" selected="@(ViewBag.CategoryId != null && ViewBag.CategoryId == category.JobCategoryID)">
+                                        @category.CategoryName
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <i class="fa fa-code sfa" aria-hidden="true"></i>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="s-provinces" name="locationId">
+                            <option value="">Tất cả địa điểm</option>
+                            @if (locations != null)
+                            {
+                                @foreach (var location in locations)
+                                {
+                                    <option value="@location.LocationID" selected="@(ViewBag.LocationId != null && ViewBag.LocationId == location.LocationID)">
+                                        @location.LocationName
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <i class="fa fa-map-marker sfa" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="salary-wrapper">
+                            <select class="select-salary" name="salaryId">
+                                <option value="">Tất cả mức lương</option>
+                                @if (salaries != null)
+                                {
+                                    @foreach (var salary in salaries)
+                                    {
+                                        <option value="@salary.SalaryID" selected="@(ViewBag.SalaryId != null && ViewBag.SalaryId == salary.SalaryID)">
+                                            @salary.SalaryRange
+                                        </option>
+                                    }
+                                }
+                            </select>
+                            <i class="fa fa-money salary-icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="experience-wrapper">
+                            <select class="select-experience" name="positionId">
+                                <option value="">Tất cả vị trí</option>
+                                @if (positions != null)
+                                {
+                                    @foreach (var position in positions)
+                                    {
+                                        <option value="@position.PositionID" selected="@(ViewBag.PositionId != null && ViewBag.PositionId == position.PositionID)">
+                                            @position.PositionName
+                                        </option>
+                                    }
+                                }
+                            </select>
+                            <i class="fa fa-briefcase experience-icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="skills-wrapper">
+                            <select class="select-skills" name="skill">
+                                <option value="">Tất cả kỹ năng</option>
+                                @if (skills != null)
+                                {
+                                    @foreach (var skillItem in skills)
+                                    {
+                                        <option value="@skillItem" selected="@(ViewBag.Skill != null && ViewBag.Skill == skillItem)">
+                                            @skillItem
+                                        </option>
+                                    }
+                                }
+                            </select>
+                            <i class="fa fa-cogs skills-icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12">
+                <button type="submit" class="btn btn-primary btn-search col-sm-12">Tìm kiếm</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="tab-pane stab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+    <form class="bn-search-form" method="get" asp-controller="Jobs" asp-action="Index">
+        <div class="row">
+            <div class="col-md-10 col-sm-12">
+                <div class="input-group s-input-group w-100">
+                    <input type="text" class="form-control sinput" name="companyName" placeholder="Nhập tên công ty">
+                    <span><i class="fa fa-search"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-12">
+                <button type="submit" class="btn btn-primary btn-search col-sm-12">Tìm kiếm</button>
+            </div>
+        </div>
+    </form>
+</div>

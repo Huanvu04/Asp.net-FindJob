@@ -1,0 +1,66 @@
+@model IEnumerable<FindJob.Models.Job>
+
+@if (Model != null && Model.Any())
+{
+    foreach (var item in Model)
+    {
+        var strImge = "";
+        var img = item.Company?.CompanyImages?.FirstOrDefault(x => x.IsDefault);
+        if (img != null)
+        {
+            strImge = img.ImageURL;
+        }
+        <div class="job pagi">
+            <div class="job-content">
+                <div class="job-logo">
+                    <a href="/Jobs/Details/@item.JobID">
+                        @if (!string.IsNullOrEmpty(strImge))
+                        {
+                            <img src="@strImge" class="job-logo-ima" alt="job-logo">
+                        }
+                        else
+                        {
+                            <div class="job-logo-ima" style="width: 100px; height: 100px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                @(item.Company?.CompanyName?.Substring(0, Math.Min(2, item.Company.CompanyName?.Length ?? 0)) ?? "JD")
+                            </div>
+                        }
+                    </a>
+                </div>
+
+                <div class="job-desc">
+                    <div class="job-title">
+                        <a href="/Jobs/Details/@item.JobID">@item.JobTitle</a>
+                    </div>
+                    <div class="job-company">
+                        <a href="#">@item.Company?.CompanyName</a> | <a href="#" class="job-address">
+                            <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            @item.Location?.LocationName
+                        </a>
+                    </div>
+
+                    <div class="job-inf">
+                        <div class="job-salary">
+                            <i class="fa fa-money" aria-hidden="true"></i>
+                            <span>@item.Salary?.SalaryRange</span>
+                        </div>
+                        <div class="job-deadline">
+                            <span><i class="fa fa-clock-o" aria-hidden="true"></i>  Hạn nộp: <strong>@item.EndDate.ToString("dd/MM/yyyy")</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="wrap-btn-appl">
+                    <a href="/Jobs/Details/@item.JobID" class="btn btn-appl">Ứng tuyển ngay</a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <button type="button" class="btn btn-danger btn-sm save-job-btn-now" 
+                                data-job-id="@item.JobID" 
+                                title="Lưu việc làm"
+                                style="margin-left: 5px;">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}

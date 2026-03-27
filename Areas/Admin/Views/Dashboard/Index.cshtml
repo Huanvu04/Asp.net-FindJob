@@ -1,0 +1,109 @@
+@model IEnumerable<FindJob.Models.Job>
+@{
+    ViewData["Title"] = "Dashboard - Quản trị";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Dashboard Quản trị</h1>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số việc làm</h5>
+                    <h2>@ViewBag.Stats.TotalJobs</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Việc làm đang hoạt động</h5>
+                    <h2>@ViewBag.Stats.ActiveJobs</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số công ty</h5>
+                    <h2>@ViewBag.Stats.TotalCompanies</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số ứng viên</h5>
+                    <h2>@ViewBag.Stats.TotalApplicants</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số hồ sơ ứng tuyển</h5>
+                    <h2>@ViewBag.Stats.TotalApplications</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số người dùng</h5>
+                    <h2>@ViewBag.Stats.TotalUsers</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Jobs -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Việc làm gần đây</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Tiêu đề</th>
+                            <th>Công ty</th>
+                            <th>Ngày tạo</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in Model)
+                        {
+                            <tr>
+                                <td>@job.JobTitle</td>
+                                <td>@job.Company?.CompanyName</td>
+                                <td>@job.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (job.IsActive && job.IsNow)
+                                    {
+                                        <span class="badge bg-success">Đang hoạt động</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Không hoạt động</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-area="Admin" asp-controller="Jobs" asp-action="Details" asp-route-id="@job.JobID" class="btn btn-sm btn-primary">Xem</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

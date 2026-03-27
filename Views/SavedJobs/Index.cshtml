@@ -1,0 +1,127 @@
+@model IEnumerable<FindJob.Models.SavedJob>
+@{
+    ViewData["Title"] = "Việc làm đã lưu";
+}
+
+<div class="container mt-4">
+    <h2>Việc làm đã lưu</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var savedJob in Model)
+            {
+                var job = savedJob.Job;
+                if (job != null)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="card-title">
+                                        <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.JobID" class="text-decoration-none">
+                                            @job.JobTitle
+                                        </a>
+                                    </h5>
+                                    <button class="btn btn-sm btn-danger remove-saved-job" data-job-id="@job.JobID">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <p class="text-muted mb-2">
+                                    <i class="fas fa-building"></i> @job.Company?.CompanyName
+                                </p>
+                                <div class="d-flex flex-wrap gap-3 mb-2">
+                                    @if (job.Location != null)
+                                    {
+                                        <span class="text-muted">
+                                            <i class="fas fa-map-marker-alt"></i> @job.Location.LocationName
+                                        </span>
+                                    }
+                                    @if (job.Salary != null)
+                                    {
+                                        <span class="text-success fw-bold">
+                                            <i class="fas fa-money-bill-wave"></i> @job.Salary.SalaryRange
+                                        </span>
+                                    }
+                                </div>
+                                <p class="text-muted mb-0">
+                                    <small>
+                                        <i class="far fa-clock"></i> Đã lưu: @savedJob.CreatedDate?.ToString("dd/MM/yyyy")
+                                    </small>
+                                </p>
+                                <div class="mt-3">
+                                    <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.JobID" class="btn btn-primary btn-sm">
+                                        Xem chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <p>Bạn chưa lưu việc làm nào.</p>
+        </div>
+    }
+</div>
+
+@Html.AntiForgeryToken()
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.remove-saved-job').on('click', function(e) {
+                e.preventDefault();
+                var jobId = $(this).data('job-id');
+                var button = $(this);
+                
+                if (!confirm('Bạn có chắc chắn muốn bỏ lưu việc làm này?')) {
+                    return;
+                }
+                
+                $.ajax({
+                    url: '/SavedJobs/Toggle',
+                    type: 'POST',
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() || ''
+                    },
+                    data: {
+                        jobId: jobId,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() || ''
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            button.closest('.col-md-6').fadeOut(300, function() {
+                                $(this).remove();
+                            });
+                            // Show toast notification (if function exists)
+                            if (typeof showToast === 'function') {
+                                showToast(response.message || 'Đã bỏ lưu việc làm', 'success');
+                            }
+                            // Reload saved jobs count (if function exists)
+                            if (typeof loadSavedJobsCount === 'function') {
+                                loadSavedJobsCount();
+                            }
+                        } else {
+                            if (typeof showToast === 'function') {
+                                showToast(response.message || 'Có lỗi xảy ra', 'error');
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error:', error);
+                        if (typeof showToast === 'function') {
+                            showToast('Có lỗi xảy ra. Vui lòng thử lại.', 'error');
+                        } else {
+                            alert('Có lỗi xảy ra. Vui lòng thử lại.');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+}

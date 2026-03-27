@@ -1,0 +1,290 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = Model.JobTitle;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">@Model.JobTitle</h2>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        @if (Model.Company != null)
+                        {
+                            <span class="text-muted">
+                                <i class="fas fa-building"></i> @Model.Company.CompanyName
+                            </span>
+                        }
+                        @if (Model.Location != null)
+                        {
+                            <span class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> @Model.Location.LocationName
+                            </span>
+                        }
+                        @if (Model.Salary != null)
+                        {
+                            <span class="text-success fw-bold">
+                                <i class="fas fa-money-bill-wave"></i> @Model.Salary.SalaryRange
+                            </span>
+                        }
+                        @if (Model.Position != null)
+                        {
+                            <span class="text-muted">
+                                <i class="fas fa-briefcase"></i> @Model.Position.PositionName
+                            </span>
+                        }
+                    </div>
+
+                    <hr />
+
+                    <h4>Mô tả công việc</h4>
+                    <div class="mb-4">
+                        @Html.Raw(Model.JobDescription)
+                    </div>
+
+                    <h4>Yêu cầu công việc</h4>
+                    <div class="mb-4">
+                        @Html.Raw(Model.JobRequirements)
+                    </div>
+
+                    <h4>Quyền lợi</h4>
+                    <div class="mb-4">
+                        @Html.Raw(Model.JobBenefits)
+                    </div>
+
+                    @if (Model.JobSkills.Any())
+                    {
+                        <h4>Kỹ năng yêu cầu</h4>
+                        <div class="mb-4">
+                            @foreach (var skill in Model.JobSkills)
+                            {
+                                <span class="badge bg-primary me-2">@skill.JobSkillName</span>
+                            }
+                        </div>
+                    }
+
+                    <div class="mt-4 d-flex gap-2">
+                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Candidate"))
+                        {
+                            @if (ViewBag.HasApplied == true)
+                            {
+                                <button type="button" class="btn btn-success btn-lg" disabled>
+                                    <i class="fas fa-check-circle me-2"></i>Đã ứng tuyển
+                                </button>
+                            }
+                            else
+                            {
+                                <a asp-area="Candidate" asp-controller="Applications" asp-action="Apply" asp-route-jobId="@Model.JobID" 
+                                   class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Ứng tuyển ngay
+                                </a>
+                            }
+                            <button type="button" class="btn btn-outline-danger btn-lg save-job-btn" data-job-id="@Model.JobID" title="Lưu việc làm">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                        }
+                        else if (!User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập để ứng tuyển
+                            </a>
+                        }
+                        else if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <button type="button" class="btn btn-outline-danger btn-lg save-job-btn" data-job-id="@Model.JobID" title="Lưu việc làm">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Job Info Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Thông tin công việc</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        @if (Model.JobCategory != null)
+                        {
+                            <tr>
+                                <td><strong>Ngành nghề:</strong></td>
+                                <td>@Model.JobCategory.CategoryName</td>
+                            </tr>
+                        }
+                        @if (Model.Experience != null)
+                        {
+                            <tr>
+                                <td><strong>Kinh nghiệm:</strong></td>
+                                <td>@Model.Experience.ExperienceLevel</td>
+                            </tr>
+                        }
+                        @if (Model.Level != null)
+                        {
+                            <tr>
+                                <td><strong>Cấp bậc:</strong></td>
+                                <td>@Model.Level.LevelName</td>
+                            </tr>
+                        }
+                        <tr>
+                            <td><strong>Hạn nộp:</strong></td>
+                            <td>@Model.EndDate.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lượt xem:</strong></td>
+                            <td>@Model.ViewCount</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Company Info -->
+            @if (Model.Company != null)
+            {
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Thông tin công ty</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>@Model.Company.CompanyName</h6>
+                        @if (!string.IsNullOrEmpty(Model.Company.CompanyDescription))
+                        {
+                            <p class="text-muted">@Model.Company.CompanyDescription</p>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Company.CompanyAddress))
+                        {
+                            <p class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> @Model.Company.CompanyAddress
+                            </p>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Company.CompanyEmail))
+                        {
+                            <p class="text-muted">
+                                <i class="fas fa-envelope"></i> @Model.Company.CompanyEmail
+                            </p>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Related Jobs -->
+            @if (ViewBag.RelatedJobs != null && ((List<FindJob.Models.Job>)ViewBag.RelatedJobs).Any())
+            {
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="mb-0">Việc làm liên quan</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var relatedJob in ViewBag.RelatedJobs)
+                        {
+                            <div class="mb-3 pb-3 border-bottom">
+                                <h6>
+                                    <a asp-action="Details" asp-route-id="@relatedJob.JobID" class="text-decoration-none">
+                                        @relatedJob.JobTitle
+                                    </a>
+                                </h6>
+                                <small class="text-muted">@relatedJob.Company?.CompanyName</small>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var jobId = @Model.JobID;
+            
+            // Kiểm tra trạng thái đã lưu chưa
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <text>
+                $.ajax({
+                    url: '/SavedJobs/Check',
+                    type: 'GET',
+                    data: { jobId: jobId },
+                    success: function(response) {
+                        var btn = $('.save-job-btn');
+                        if (response.isSaved) {
+                            btn.removeClass('btn-outline-danger').addClass('btn-danger');
+                            btn.find('i').addClass('fas').removeClass('far');
+                        } else {
+                            btn.removeClass('btn-danger').addClass('btn-outline-danger');
+                        }
+                    }
+                });
+                </text>
+            }
+            
+            // Xử lý click nút lưu
+            $('.save-job-btn').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <text>
+                    var btn = $(this);
+                    var isSaved = btn.hasClass('btn-danger');
+                    
+                    $.ajax({
+                        url: '/SavedJobs/Toggle',
+                        type: 'POST',
+                        headers: {
+                            'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() || ''
+                        },
+                        data: {
+                            jobId: jobId,
+                            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() || ''
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                if (response.isSaved) {
+                                    btn.removeClass('btn-outline-danger').addClass('btn-danger');
+                                    btn.find('i').addClass('fas');
+                                } else {
+                                    btn.removeClass('btn-danger').addClass('btn-outline-danger');
+                                    btn.find('i').removeClass('fas');
+                                }
+                                // Show toast notification (if function exists)
+                                if (typeof showToast === 'function') {
+                                    showToast(response.message || (response.isSaved ? 'Đã lưu việc làm' : 'Đã bỏ lưu việc làm'), 'success');
+                                }
+                                // Reload saved jobs count (if function exists)
+                                if (typeof loadSavedJobsCount === 'function') {
+                                    loadSavedJobsCount();
+                                }
+                            } else {
+                                if (typeof showToast === 'function') {
+                                    showToast(response.message || 'Có lỗi xảy ra', 'error');
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error:', error);
+                            if (typeof showToast === 'function') {
+                                showToast('Có lỗi xảy ra. Vui lòng thử lại.', 'error');
+                            } else {
+                                alert('Có lỗi xảy ra. Vui lòng thử lại.');
+                            }
+                        }
+                    });
+                    </text>
+                }
+                else
+                {
+                    <text>
+                    window.location.href = '/Account/Login';
+                    </text>
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Truy cập bị từ chối";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-lock fa-5x text-danger"></i>
+                    </div>
+                    <h2 class="card-title mb-4">Truy cập bị từ chối</h2>
+                    <p class="card-text text-muted mb-4">
+                        Bạn không có quyền truy cập vào trang này. Vui lòng đăng nhập với tài khoản phù hợp.
+                    </p>
+                    
+                    @if (!string.IsNullOrEmpty(ViewData["ReturnUrl"]?.ToString()))
+                    {
+                        <p class="text-muted small mb-4">
+                            Bạn đang cố gắng truy cập: <code>@ViewData["ReturnUrl"]</code>
+                        </p>
+                    }
+
+                    <div class="d-flex flex-column gap-3">
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" 
+                           class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập lại
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>Về trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4 border-0 bg-light">
+                <div class="card-body p-4">
+                    <h5 class="card-title">Bạn cần quyền gì?</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-briefcase me-2 text-primary"></i>
+                            <strong>Nhà tuyển dụng:</strong> Đăng ký với tư cách nhà tuyển dụng hoặc đăng nhập với tài khoản Employer
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-user me-2 text-success"></i>
+                            <strong>Ứng viên:</strong> Đăng ký với tư cách ứng viên hoặc đăng nhập với tài khoản Candidate
+                        </li>
+                        <li>
+                            <i class="fas fa-user-shield me-2 text-warning"></i>
+                            <strong>Quản trị viên:</strong> Liên hệ quản trị viên để được cấp quyền
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

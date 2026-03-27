@@ -1,0 +1,210 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Candidate/Views/Shared/_Layout.cshtml";
+    var applicant = ViewBag.Applicant as FindJob.Models.Applicant;
+    var myApplications = ViewBag.MyApplications as List<FindJob.Models.JobApplication>;
+}
+
+<div class="fade-in">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-tachometer-alt text-gradient"></i>
+            Dashboard
+        </h1>
+        <p>Chào mừng bạn đến với trang quản lý ứng viên</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-card-icon primary">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-card-title">Tổng số hồ sơ đã nộp</div>
+                <div class="stat-card-value">@(myApplications?.Count ?? 0)</div>
+                <div class="stat-card-description">Tổng số đơn ứng tuyển của bạn</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-card-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-card-title">Hồ sơ đã được xem</div>
+                <div class="stat-card-value">@(myApplications?.Count(a => a.ViewStatus == 1) ?? 0)</div>
+                <div class="stat-card-description">Nhà tuyển dụng đã xem hồ sơ</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-card-icon @(applicant != null && !string.IsNullOrEmpty(applicant.CVFilePath) ? "success" : "warning")">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="stat-card-title">Trạng thái CV</div>
+                <div class="stat-card-value">
+                    @if (applicant != null && !string.IsNullOrEmpty(applicant.CVFilePath))
+                    {
+                        <i class="fas fa-check text-success"></i>
+                    }
+                    else
+                    {
+                        <i class="fas fa-times text-warning"></i>
+                    }
+                </div>
+                <div class="stat-card-description">
+                    @if (applicant != null && !string.IsNullOrEmpty(applicant.CVFilePath))
+                    {
+                        <span>Đã tải CV lên</span>
+                    }
+                    else
+                    {
+                        <span>Chưa tải CV</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Information Card -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="modern-card">
+                <div class="modern-card-header">
+                    <i class="fas fa-user"></i>
+                    <span>Thông tin cá nhân</span>
+                </div>
+                <div class="modern-card-body">
+                    @if (applicant != null)
+                    {
+                        <div class="mb-3">
+                            <div class="text-secondary small mb-1">Họ tên</div>
+                            <div class="fw-bold">@(applicant.FullName ?? "Chưa cập nhật")</div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="text-secondary small mb-1">Email</div>
+                            <div class="fw-bold">@applicant.Email</div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="text-secondary small mb-1">Số điện thoại</div>
+                            <div class="fw-bold">@(applicant.PhoneNumber ?? "Chưa cập nhật")</div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(applicant.CVFilePath))
+                        {
+                            <div class="mb-3">
+                                <a href="@applicant.CVFilePath" target="_blank" class="btn-modern btn-modern-primary btn-modern-sm">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Xem CV</span>
+                                </a>
+                            </div>
+                        }
+                        <a asp-controller="Profile" asp-action="Index" class="btn-modern btn-modern-secondary btn-modern-sm w-100">
+                            <i class="fas fa-edit"></i>
+                            <span>Cập nhật hồ sơ</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="empty-state-title">Chưa có hồ sơ</div>
+                            <div class="empty-state-description">Vui lòng tạo hồ sơ để bắt đầu ứng tuyển</div>
+                            <a asp-controller="Profile" asp-action="Index" class="btn-modern btn-modern-primary">
+                                <i class="fas fa-plus"></i>
+                                <span>Tạo hồ sơ</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications List -->
+        <div class="col-md-8">
+            <div class="modern-card">
+                <div class="modern-card-header">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Hồ sơ đã nộp gần đây</span>
+                </div>
+                <div class="modern-card-body">
+                    @if (myApplications != null && myApplications.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Vị trí ứng tuyển</th>
+                                        <th>Công ty</th>
+                                        <th>Địa điểm</th>
+                                        <th>Ngày nộp</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var application in myApplications.Take(5))
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@application.Job?.JobTitle</strong>
+                                            </td>
+                                            <td>@application.Job?.Company?.CompanyName</td>
+                                            <td>@application.Job?.Location?.LocationName</td>
+                                            <td>@application.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                @if (application.ViewStatus == 1)
+                                                {
+                                                    <span class="modern-badge modern-badge-success">
+                                                        <i class="fas fa-check"></i>
+                                                        <span>Đã xem</span>
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="modern-badge modern-badge-warning">
+                                                        <i class="fas fa-clock"></i>
+                                                        <span>Chưa xem</span>
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Applications" asp-action="Details" asp-route-id="@application.JobApplicationID" 
+                                                   class="btn-modern btn-modern-primary btn-modern-sm">
+                                                    <i class="fas fa-eye"></i>
+                                                    <span>Chi tiết</span>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modern-card-footer text-center">
+                            <a asp-controller="Applications" asp-action="Index" class="btn-modern btn-modern-secondary">
+                                <i class="fas fa-list"></i>
+                                <span>Xem tất cả hồ sơ</span>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="empty-state-title">Chưa có hồ sơ nào</div>
+                            <div class="empty-state-description">Bạn chưa nộp hồ sơ ứng tuyển nào. Hãy bắt đầu tìm kiếm việc làm ngay!</div>
+                            <a asp-controller="Jobs" asp-action="Index" asp-area="" class="btn-modern btn-modern-primary">
+                                <i class="fas fa-search"></i>
+                                <span>Tìm việc ngay</span>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

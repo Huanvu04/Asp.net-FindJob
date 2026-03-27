@@ -1,0 +1,28 @@
+@using FindJob.Data
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext _context
+
+@{
+    var categories = await _context.JobCategories
+        .Where(jc => jc.IsActive)
+        .Include(jc => jc.Jobs)
+        .ToListAsync();
+}
+
+@if (categories != null && categories.Any())
+{
+    <ul>
+        @foreach (var item in categories)
+        {
+            var activeJobCount = item.Jobs?.Count(j => j.IsActive && j.EndDate >= DateTime.Now) ?? 0;
+            <li>
+                <a href="/Jobs?categoryId=@item.JobCategoryID">
+                    <span class="cate-img">
+                        <em>@item.CategoryName</em>
+                    </span>
+                    <span class="cate-count">@activeJobCount</span>
+                </a>
+            </li>
+        }
+    </ul>
+}

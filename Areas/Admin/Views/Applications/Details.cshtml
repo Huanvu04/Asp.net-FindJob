@@ -1,0 +1,41 @@
+@model FindJob.Models.JobApplication
+@{
+    ViewData["Title"] = "Chi tiết hồ sơ ứng tuyển";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Chi tiết hồ sơ ứng tuyển</h1>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header"><h5>Thông tin ứng viên</h5></div>
+                <div class="card-body">
+                    <p><strong>Họ tên:</strong> @Model.Applicant?.FullName</p>
+                    <p><strong>Email:</strong> @Model.Applicant?.Email</p>
+                    <p><strong>SĐT:</strong> @Model.Applicant?.PhoneNumber</p>
+                    @if (!string.IsNullOrEmpty(Model.Applicant?.CVFilePath))
+                    {
+                        <p><strong>CV:</strong> <a href="@Model.Applicant.CVFilePath" target="_blank" class="btn btn-sm btn-primary">Xem CV</a></p>
+                    }
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h5>Việc làm ứng tuyển</h5></div>
+                <div class="card-body">
+                    <p><strong>Tiêu đề:</strong> @Model.Job?.JobTitle</p>
+                    <p><strong>Công ty:</strong> @Model.Job?.Company?.CompanyName</p>
+                    <p><strong>Ngày nộp:</strong> @Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</p>
+                    @if (!string.IsNullOrEmpty(Model.CoverLetter))
+                    {
+                        <div class="mt-3">
+                            <strong>Thư xin việc:</strong>
+                            <div class="border p-3 mt-2">@Html.Raw(Model.CoverLetter.Replace("\n", "<br />"))</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Quay lại</a>
+</div>

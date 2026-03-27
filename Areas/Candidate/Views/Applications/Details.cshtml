@@ -1,0 +1,252 @@
+@model FindJob.Models.JobApplication
+@{
+    ViewData["Title"] = "Chi tiết hồ sơ đã nộp";
+    Layout = "~/Areas/Candidate/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .application-details-page {
+        padding: 2rem 0;
+    }
+    .job-header-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    .job-header-card h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    .job-info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 8px 16px;
+        border-radius: 20px;
+        margin-right: 12px;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+    .content-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e7eb;
+    }
+    .content-card h4 {
+        color: #1f2937;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .content-card h4 i {
+        color: #667eea;
+    }
+    .content-text {
+        color: #4b5563;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+    .cover-letter-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-left: 4px solid #667eea;
+    }
+    .meta-info {
+        background: #f9fafb;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
+    .meta-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .meta-item:last-child {
+        border-bottom: none;
+    }
+    .meta-label {
+        color: #6b7280;
+        font-weight: 500;
+    }
+    .meta-value {
+        color: #1f2937;
+        font-weight: 600;
+    }
+    .btn-back {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 12px 32px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container-fluid application-details-page">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <!-- Job Header Card -->
+            <div class="job-header-card">
+                <h2>
+                    <i class="fas fa-briefcase me-2"></i>
+                    @Model.Job?.JobTitle
+                </h2>
+                <div class="d-flex flex-wrap">
+                    @if (Model.Job?.Company != null)
+                    {
+                        <span class="job-info-badge">
+                            <i class="fas fa-building"></i>
+                            @Model.Job.Company.CompanyName
+                        </span>
+                    }
+                    @if (Model.Job?.Location != null)
+                    {
+                        <span class="job-info-badge">
+                            <i class="fas fa-map-marker-alt"></i>
+                            @Model.Job.Location.LocationName
+                        </span>
+                    }
+                    @if (Model.Job?.Salary != null)
+                    {
+                        <span class="job-info-badge">
+                            <i class="fas fa-money-bill-wave"></i>
+                            @Model.Job.Salary.SalaryRange
+                        </span>
+                    }
+                    @if (Model.CreatedDate.HasValue)
+                    {
+                        <span class="job-info-badge">
+                            <i class="fas fa-calendar-check"></i>
+                            Ngày nộp: @Model.CreatedDate.Value.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <!-- Job Description Card -->
+            @if (!string.IsNullOrEmpty(Model.Job?.JobDescription))
+            {
+                <div class="content-card">
+                    <h4>
+                        <i class="fas fa-file-alt"></i>
+                        Mô tả công việc
+                    </h4>
+                    <div class="content-text">
+                        @Html.Raw(Model.Job.JobDescription.Replace("\n", "<br />"))
+                    </div>
+                </div>
+            }
+
+            <!-- Job Requirements Card -->
+            @if (!string.IsNullOrEmpty(Model.Job?.JobRequirements))
+            {
+                <div class="content-card">
+                    <h4>
+                        <i class="fas fa-tasks"></i>
+                        Yêu cầu công việc
+                    </h4>
+                    <div class="content-text">
+                        @Html.Raw(Model.Job.JobRequirements.Replace("\n", "<br />"))
+                    </div>
+                </div>
+            }
+
+            <!-- Job Benefits Card -->
+            @if (!string.IsNullOrEmpty(Model.Job?.JobBenefits))
+            {
+                <div class="content-card">
+                    <h4>
+                        <i class="fas fa-gift"></i>
+                        Quyền lợi
+                    </h4>
+                    <div class="content-text">
+                        @Html.Raw(Model.Job.JobBenefits.Replace("\n", "<br />"))
+                    </div>
+                </div>
+            }
+
+            <!-- Cover Letter Card -->
+            @if (!string.IsNullOrEmpty(Model.CoverLetter))
+            {
+                <div class="content-card cover-letter-card">
+                    <h4>
+                        <i class="fas fa-envelope-open-text"></i>
+                        Thư xin việc
+                    </h4>
+                    <div class="content-text">
+                        @Html.Raw(Model.CoverLetter.Replace("\n", "<br />"))
+                    </div>
+                </div>
+            }
+
+            <!-- Meta Information -->
+            <div class="content-card meta-info">
+                <h4>
+                    <i class="fas fa-info-circle"></i>
+                    Thông tin đơn ứng tuyển
+                </h4>
+                <div class="meta-item">
+                    <span class="meta-label">
+                        <i class="fas fa-hashtag me-2"></i>Mã đơn ứng tuyển
+                    </span>
+                    <span class="meta-value">#@Model.JobApplicationID</span>
+                </div>
+                @if (Model.CreatedDate.HasValue)
+                {
+                    <div class="meta-item">
+                        <span class="meta-label">
+                            <i class="fas fa-clock me-2"></i>Ngày nộp
+                        </span>
+                        <span class="meta-value">@Model.CreatedDate.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                }
+                @if (Model.Job?.Company != null)
+                {
+                    <div class="meta-item">
+                        <span class="meta-label">
+                            <i class="fas fa-building me-2"></i>Công ty
+                        </span>
+                        <span class="meta-value">@Model.Job.Company.CompanyName</span>
+                    </div>
+                }
+                @if (Model.Job?.Location != null)
+                {
+                    <div class="meta-item">
+                        <span class="meta-label">
+                            <i class="fas fa-map-marker-alt me-2"></i>Địa điểm
+                        </span>
+                        <span class="meta-value">@Model.Job.Location.LocationName</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Back Button -->
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="btn btn-back">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

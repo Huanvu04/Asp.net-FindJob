@@ -1,0 +1,87 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = "Chi tiết tin tuyển dụng";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Chi tiết tin tuyển dụng</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.JobID" class="btn btn-warning"><i class="fas fa-edit"></i> Sửa</a>
+            <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Quay lại</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header"><h5>@Model.JobTitle</h5></div>
+                <div class="card-body">
+                    <div class="mb-3"><strong>Mô tả:</strong><div class="mt-2">@Html.Raw(Model.JobDescription?.Replace("\n", "<br />"))</div></div>
+                    <div class="mb-3"><strong>Yêu cầu:</strong><div class="mt-2">@Html.Raw(Model.JobRequirements?.Replace("\n", "<br />"))</div></div>
+                    <div class="mb-3"><strong>Quyền lợi:</strong><div class="mt-2">@Html.Raw(Model.JobBenefits?.Replace("\n", "<br />"))</div></div>
+                </div>
+            </div>
+
+            @if (Model.JobApplications != null && Model.JobApplications.Any())
+            {
+                <div class="card">
+                    <div class="card-header"><h5>Hồ sơ ứng tuyển (@Model.JobApplications.Count)</h5></div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Ứng viên</th>
+                                    <th>Email</th>
+                                    <th>SĐT</th>
+                                    <th>Ngày nộp</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in Model.JobApplications)
+                                {
+                                    <tr>
+                                        <td>@app.Applicant?.FullName</td>
+                                        <td>@app.Applicant?.Email</td>
+                                        <td>@app.Applicant?.PhoneNumber</td>
+                                        <td>@app.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(app.Applicant?.CVFilePath))
+                                            {
+                                                <a href="@app.Applicant.CVFilePath" target="_blank" class="btn btn-sm btn-info"><i class="fas fa-file"></i> CV</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header"><h5>Thông tin khác</h5></div>
+                <div class="card-body">
+                    <p><strong>Công ty:</strong> @(Model.Company?.CompanyName ?? "N/A")</p>
+                    <p><strong>Địa điểm:</strong> @(Model.Location?.LocationName ?? "N/A")</p>
+                    <p><strong>Vị trí:</strong> @(Model.Position?.PositionName ?? "N/A")</p>
+                    <p><strong>Mức lương:</strong> @(Model.Salary?.SalaryRange ?? "N/A")</p>
+                    <p><strong>Hạn nộp:</strong> @Model.EndDate.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Trạng thái:</strong> 
+                        @if (Model.IsActive && Model.IsNow)
+                        {
+                            <span class="badge bg-success">Đang hoạt động</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Không hoạt động</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

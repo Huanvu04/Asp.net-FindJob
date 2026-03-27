@@ -1,0 +1,232 @@
+@model IEnumerable<FindJob.Models.Job>
+@{
+    ViewData["Title"] = "Danh sách việc làm";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-md-3">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Bộ lọc tìm kiếm</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Index" method="get">
+                        <input type="hidden" name="keyword" value="@ViewBag.Keyword" />
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Từ khóa</label>
+                            <input type="text" name="keyword" class="form-control" value="@ViewBag.Keyword" placeholder="Nhập từ khóa..." />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ngành nghề</label>
+                            <select name="categoryId" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var category in ViewBag.JobCategories)
+                                {
+                                    <option value="@category.JobCategoryID" selected="@(ViewBag.CategoryId == category.JobCategoryID)">
+                                        @category.CategoryName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Địa điểm</label>
+                            <select name="locationId" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var location in ViewBag.Locations)
+                                {
+                                    <option value="@location.LocationID" selected="@(ViewBag.LocationId == location.LocationID)">
+                                        @location.LocationName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mức lương</label>
+                            <select name="salaryId" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var salary in ViewBag.Salaries)
+                                {
+                                    <option value="@salary.SalaryID" selected="@(ViewBag.SalaryId == salary.SalaryID)">
+                                        @salary.SalaryRange
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Vị trí</label>
+                            <select name="positionId" class="form-select">
+                                <option value="">Tất cả</option>
+                                @foreach (var position in ViewBag.Positions)
+                                {
+                                    <option value="@position.PositionID" selected="@(ViewBag.PositionId == position.PositionID)">
+                                        @position.PositionName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kỹ năng</label>
+                            <select name="skill" class="form-select">
+                                <option value="">Tất cả</option>
+                                @if (ViewBag.Skills != null)
+                                {
+                                    @foreach (var skill in ViewBag.Skills)
+                                    {
+                                        <option value="@skill" selected="@(ViewBag.Skill == skill)">
+                                            @skill
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Tìm kiếm</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Xóa bộ lọc</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job List -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Kết quả tìm kiếm</h2>
+                <span class="text-muted">Tìm thấy @ViewBag.TotalJobs việc làm</span>
+            </div>
+
+            @if (Model.Any())
+            {
+                @foreach (var job in Model)
+                {
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h5 class="card-title">
+                                        <a asp-action="Details" asp-route-id="@job.JobID" class="text-decoration-none">
+                                            @job.JobTitle
+                                        </a>
+                                    </h5>
+                                    <p class="text-muted mb-2">
+                                        <i class="fas fa-building"></i> @job.Company?.CompanyName
+                                    </p>
+                                    <div class="d-flex flex-wrap gap-3 mb-2">
+                                        @if (job.Location != null)
+                                        {
+                                            <span class="text-muted">
+                                                <i class="fas fa-map-marker-alt"></i> @job.Location.LocationName
+                                            </span>
+                                        }
+                                        @if (job.Salary != null)
+                                        {
+                                            <span class="text-success fw-bold">
+                                                <i class="fas fa-money-bill-wave"></i> @job.Salary.SalaryRange
+                                            </span>
+                                        }
+                                        @if (job.Position != null)
+                                        {
+                                            <span class="text-muted">
+                                                <i class="fas fa-briefcase"></i> @job.Position.PositionName
+                                            </span>
+                                        }
+                                    </div>
+                                    <p class="text-muted mb-0">
+                                        <small>
+                                            <i class="far fa-clock"></i> @job.CreatedDate?.ToString("dd/MM/yyyy")
+                                        </small>
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        @if (User.Identity?.IsAuthenticated == true)
+                                        {
+                                            <button type="button" class="btn btn-outline-danger btn-sm save-job-btn-list" data-job-id="@job.JobID" title="Lưu việc làm">
+                                                <i class="fa-solid fa-bookmark"></i>
+                                            </button>
+                                        }
+                                        <a asp-action="Details" asp-route-id="@job.JobID" class="btn btn-primary">
+                                            Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Pagination -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link" asp-action="Index" 
+                                       asp-route-keyword="@ViewBag.Keyword"
+                                       asp-route-categoryId="@ViewBag.CategoryId"
+                                       asp-route-locationId="@ViewBag.LocationId"
+                                       asp-route-salaryId="@ViewBag.SalaryId"
+                                       asp-route-positionId="@ViewBag.PositionId"
+                                       asp-route-skill="@ViewBag.Skill"
+                                       asp-route-page="@i">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <h4>Không tìm thấy việc làm nào</h4>
+                    <p>Vui lòng thử lại với bộ lọc khác</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    @Html.AntiForgeryToken()
+    <script>
+        $(document).ready(function() {
+            // Xử lý click nút bookmark trong danh sách
+            $('.save-job-btn-list').on('click', function(e) {
+                e.preventDefault();
+                var btn = $(this);
+                var jobId = btn.data('job-id');
+                
+                $.ajax({
+                    url: '/SavedJobs/Toggle',
+                    type: 'POST',
+                    data: {
+                        jobId: jobId,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            if (response.isSaved) {
+                                btn.removeClass('btn-outline-danger').addClass('btn-danger');
+                            } else {
+                                btn.removeClass('btn-danger').addClass('btn-outline-danger');
+                            }
+                        }
+                    },
+                    error: function() {
+                        alert('Có lỗi xảy ra. Vui lòng thử lại.');
+                    }
+                });
+            });
+        });
+    </script>
+}

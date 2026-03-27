@@ -1,0 +1,44 @@
+@model FindJob.Models.JobCategory
+@{
+    ViewData["Title"] = "Xóa ngành nghề";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Xóa ngành nghề</h1>
+    @if (Model.Jobs != null && Model.Jobs.Any())
+    {
+        <div class="alert alert-danger">
+            <strong>Cảnh báo!</strong> Ngành nghề này đang được sử dụng bởi @Model.Jobs.Count việc làm. 
+            Vui lòng xóa hoặc cập nhật các việc làm liên quan trước khi xóa ngành nghề này.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">Bạn có chắc chắn muốn xóa ngành nghề này?</div>
+    }
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tên ngành nghề:</dt>
+                <dd class="col-sm-9">@Model.CategoryName</dd>
+                @if (!string.IsNullOrEmpty(Model.Alias))
+                {
+                    <dt class="col-sm-3">Alias:</dt>
+                    <dd class="col-sm-9">@Model.Alias</dd>
+                }
+                <dt class="col-sm-3">Số việc làm:</dt>
+                <dd class="col-sm-9">@(Model.Jobs?.Count ?? 0)</dd>
+            </dl>
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="JobCategoryID" />
+                @if (Model.Jobs == null || !Model.Jobs.Any())
+                {
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                }
+                <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>

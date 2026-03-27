@@ -1,0 +1,107 @@
+@model FindJob.Models.Company
+@{
+    ViewData["Title"] = "Chi tiết công ty";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Chi tiết công ty</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.CompanyID" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông tin công ty</h5>
+                </div>
+                <div class="card-body">
+                    <h3>@Model.CompanyName</h3>
+                    <hr />
+                    <div class="mb-3">
+                        <strong>Mô tả:</strong>
+                        <div class="mt-2">@Html.Raw(Model.CompanyDescription?.Replace("\n", "<br />"))</div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Email:</strong> @Model.CompanyEmail
+                    </div>
+                    <div class="mb-3">
+                        <strong>Địa chỉ:</strong> @Model.CompanyAddress
+                    </div>
+                    <div class="mb-3">
+                        <strong>Alias:</strong> @Model.Alias
+                    </div>
+                    <div class="mb-3">
+                        <strong>Trạng thái:</strong>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Hoạt động</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Không hoạt động</span>
+                        }
+                    </div>
+                    <div class="mb-3">
+                        <strong>Ngày tạo:</strong> @(Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.Jobs != null && Model.Jobs.Any())
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Việc làm (@Model.Jobs.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Tiêu đề</th>
+                                        <th>Ngày tạo</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var job in Model.Jobs.Take(10))
+                                    {
+                                        <tr>
+                                            <td>@job.JobTitle</td>
+                                            <td>@job.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                @if (job.IsActive && job.IsNow)
+                                                {
+                                                    <span class="badge bg-success">Đang hoạt động</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Không hoạt động</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("Details", "Jobs", new { area = "Admin", id = job.JobID })" class="btn btn-sm btn-info">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

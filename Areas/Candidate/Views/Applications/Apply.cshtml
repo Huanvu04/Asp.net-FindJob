@@ -1,0 +1,121 @@
+@model FindJob.Models.JobApplication
+@{
+    ViewData["Title"] = "Nộp hồ sơ ứng tuyển";
+    Layout = "~/Areas/Candidate/Views/Shared/_Layout.cshtml";
+    var job = ViewBag.Job as FindJob.Models.Job;
+    var applicant = ViewBag.Applicant as FindJob.Models.Applicant;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-file-upload me-2 text-primary"></i>Nộp hồ sơ ứng tuyển
+            </h1>
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["WarningMessage"] != null)
+            {
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @TempData["WarningMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (job != null)
+            {
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Thông tin việc làm</h5>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="text-primary">@job.JobTitle</h4>
+                                <p><strong>Công ty:</strong> @job.Company?.CompanyName</p>
+                                <p><strong>Địa điểm:</strong> @job.Location?.LocationName</p>
+                                <p><strong>Hạn nộp:</strong> @job.EndDate.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Thông tin hồ sơ của bạn</h5>
+                            </div>
+                            <div class="card-body">
+                                @if (applicant != null)
+                                {
+                                    <div class="mb-3">
+                                        <p><strong>Họ tên:</strong> @(applicant.FullName ?? "Chưa cập nhật")</p>
+                                        <p><strong>Email:</strong> @applicant.Email</p>
+                                        <p><strong>SĐT:</strong> @(applicant.PhoneNumber ?? "Chưa cập nhật")</p>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(applicant.CVFilePath))
+                                    {
+                                        <div class="mb-3">
+                                            <strong>CV:</strong>
+                                            <div class="mt-2">
+                                                <a href="@applicant.CVFilePath" target="_blank" class="btn btn-sm btn-info">
+                                                    <i class="fas fa-file-pdf me-1"></i>Xem CV
+                                                </a>
+                                                <a asp-controller="Profile" asp-action="Index" class="btn btn-sm btn-outline-secondary ms-2">
+                                                    <i class="fas fa-edit me-1"></i>Cập nhật CV
+                                                </a>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-warning">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            <strong>Bạn chưa có CV.</strong> 
+                                            <a asp-controller="Profile" asp-action="Index" class="alert-link">Tải CV lên ngay</a>
+                                        </div>
+                                    }
+
+                                    <form asp-action="Apply" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="jobId" value="@job.JobID" />
+                                        <div class="mb-3">
+                                            <label for="coverLetter" class="form-label">Thư xin việc (tùy chọn)</label>
+                                            <textarea name="coverLetter" id="coverLetter" class="form-control" rows="6" placeholder="Viết thư xin việc của bạn...">@applicant.CoverLetter</textarea>
+                                        </div>
+                                        <div class="mt-3">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="fas fa-paper-plane me-2"></i> Nộp hồ sơ
+                                            </button>
+                                            <a asp-controller="Jobs" asp-action="Details" asp-area="" asp-route-id="@job.JobID" class="btn btn-secondary btn-lg">Hủy</a>
+                                        </div>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-danger">
+                                        <i class="fas fa-exclamation-circle me-2"></i>
+                                        <strong>Không tìm thấy hồ sơ của bạn.</strong> 
+                                        <a asp-controller="Profile" asp-action="Index" class="alert-link">Vui lòng tạo hồ sơ trước</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    Không tìm thấy thông tin việc làm.
+                </div>
+            }
+        </div>
+    </div>
+</div>

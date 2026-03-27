@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ứng viên | FindJob</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/candidate.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark candidate-header">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="Candidate" asp-controller="Dashboard" asp-action="Index">
+                <i class="fas fa-user-tie"></i>
+                <span>Ứng viên</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" 
+                           asp-area="Candidate" asp-controller="Dashboard" asp-action="Index">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : "")" 
+                           asp-area="Candidate" asp-controller="Profile" asp-action="Index">
+                            <i class="fas fa-user"></i>
+                            <span>Hồ sơ cá nhân</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Applications" ? "active" : "")" 
+                           asp-area="Candidate" asp-controller="Applications" asp-action="Index">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Hồ sơ đã nộp</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index" asp-area="">
+                            <i class="fas fa-home"></i>
+                            <span>Về trang chủ</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-controller="Account" asp-action="Logout" asp-area="" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link nav-link text-white border-0 p-0" style="background: none;">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Đăng xuất</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="candidate-main">
+        <div class="container-fluid px-4">
+            @* Toast Notification Container *@
+            <div id="toast-container" style="position: fixed; top: 90px; right: 20px; z-index: 9999;"></div>
+            
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="candidate-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>
+                        <i class="fas fa-briefcase me-2"></i>FindJob
+                    </h5>
+                    <p style="line-height: 1.8;">
+                        Nền tảng tìm kiếm việc làm hàng đầu Việt Nam. Kết nối ứng viên với nhà tuyển dụng chất lượng.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a asp-controller="Home" asp-action="Index" asp-area="">
+                                <i class="fas fa-home"></i>
+                                <span>Trang chủ</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a asp-controller="Jobs" asp-action="Index" asp-area="">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Tìm việc làm</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a asp-area="Candidate" asp-controller="Profile" asp-action="Index">
+                                <i class="fas fa-user"></i>
+                                <span>Hồ sơ cá nhân</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a asp-area="Candidate" asp-controller="Applications" asp-action="Index">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Hồ sơ đã nộp</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Liên hệ</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>
+                            <span>Email: info@findjob.vn</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            <span>Hotline: 1900 1234</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <span>123 Đường ABC, Quận 1, TP.HCM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; @DateTime.Now.Year FindJob. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Toast Notification Script -->
+    <script>
+        function showToast(message, type = 'success') {
+            const toastId = 'toast-' + Date.now();
+            const bgColor = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#f59e0b';
+            const icon = type === 'success' ? '<i class="fas fa-check-circle"></i>' : 
+                        type === 'error' ? '<i class="fas fa-exclamation-circle"></i>' : 
+                        '<i class="fas fa-exclamation-triangle"></i>';
+            
+            const toast = $(`
+                <div id="${toastId}" class="toast-notification" style="
+                    background: ${bgColor};
+                    color: white;
+                    padding: 16px 20px;
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                    margin-bottom: 12px;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    min-width: 300px;
+                    max-width: 400px;
+                    animation: slideInRight 0.4s ease-out;
+                    font-size: 14px;
+                    font-weight: 500;
+                ">
+                    ${icon}
+                    <span style="flex: 1;">${message}</span>
+                    <button type="button" class="btn-close btn-close-white" onclick="$(this).closest('.toast-notification').remove()" style="margin-left: 10px; opacity: 1;"></button>
+                </div>
+            `);
+            
+            $('#toast-container').append(toast);
+            
+            setTimeout(function() {
+                toast.css('animation', 'slideOutRight 0.3s ease-out');
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+        
+        // Add CSS animations
+        if (!$('#toast-animations').length) {
+            $('head').append(`
+                <style id="toast-animations">
+                    @@keyframes slideInRight {
+                        from {
+                            transform: translateX(400px);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    @@keyframes slideOutRight {
+                        from {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                        to {
+                            transform: translateX(400px);
+                            opacity: 0;
+                        }
+                    }
+                </style>
+            `);
+        }
+
+        // Hiển thị toast từ TempData
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+            $(document).ready(function() {
+                showToast('@Html.Raw(TempData["SuccessMessage"])', 'success');
+            });
+            </text>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <text>
+            $(document).ready(function() {
+                showToast('@Html.Raw(TempData["ErrorMessage"])', 'error');
+            });
+            </text>
+        }
+        @if (TempData["WarningMessage"] != null)
+        {
+            <text>
+            $(document).ready(function() {
+                showToast('@Html.Raw(TempData["WarningMessage"])', 'warning');
+            });
+            </text>
+        }
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

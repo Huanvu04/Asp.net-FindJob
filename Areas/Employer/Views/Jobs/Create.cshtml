@@ -1,0 +1,586 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = "Đăng tin tuyển dụng mới";
+    Layout = "~/Areas/Employer/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Đăng tin tuyển dụng mới</h1>
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Create" method="post" id="jobForm">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label asp-for="JobTitle" class="form-label">Tiêu đề *</label>
+                            <input asp-for="JobTitle" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="JobDescription" class="form-label">Mô tả</label>
+                            <textarea asp-for="JobDescription" class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="JobRequirements" class="form-label">Yêu cầu</label>
+                            <textarea asp-for="JobRequirements" class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="JobBenefits" class="form-label">Quyền lợi</label>
+                            <textarea asp-for="JobBenefits" class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Kỹ năng yêu cầu (phân cách bằng dấu phẩy)</label>
+                            <input type="text" name="skills" id="skills" class="form-control" placeholder="Ví dụ: C#, JavaScript, React, SQL" />
+                            <small class="form-text text-muted">Nhập các kỹ năng, phân cách bằng dấu phẩy</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label asp-for="CompanyID" class="form-label">Công ty</label>
+                            <div class="input-group">
+                                <select asp-for="CompanyID" class="form-select" asp-items="ViewBag.Companies" id="CompanyID">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createCompanyModal" title="Tạo công ty mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="LocationID" class="form-label">Địa điểm</label>
+                            <div class="input-group">
+                                <select asp-for="LocationID" class="form-select" asp-items="ViewBag.Locations" id="LocationID">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createLocationModal" title="Tạo địa điểm mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PositionID" class="form-label">Vị trí</label>
+                            <div class="input-group">
+                                <select asp-for="PositionID" class="form-select" asp-items="ViewBag.Positions" id="PositionID">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createPositionModal" title="Tạo vị trí mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="SalaryID" class="form-label">Mức lương</label>
+                            <div class="input-group">
+                                <select asp-for="SalaryID" class="form-select" asp-items="ViewBag.Salaries" id="SalaryID">
+                                    <option value="">-- Chọn --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createSalaryModal" title="Tạo mức lương mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="JobCategoryID" class="form-label">Ngành nghề</label>
+                            <div class="input-group">
+                                <select asp-for="JobCategoryID" class="form-select" asp-items="ViewBag.JobCategories" id="JobCategoryID">
+                                    <option value="">-- Chọn ngành nghề --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createJobCategoryModal" title="Tạo ngành nghề mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ExperienceID" class="form-label">Kinh nghiệm</label>
+                            <div class="input-group">
+                                <select asp-for="ExperienceID" class="form-select" asp-items="ViewBag.Experiences" id="ExperienceID">
+                                    <option value="">-- Chọn kinh nghiệm --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createExperienceModal" title="Tạo kinh nghiệm mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="LevelID" class="form-label">Cấp bậc</label>
+                            <div class="input-group">
+                                <select asp-for="LevelID" class="form-select" asp-items="ViewBag.Levels" id="LevelID">
+                                    <option value="">-- Chọn cấp bậc --</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#createLevelModal" title="Tạo cấp bậc mới nếu không có trong danh sách">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EndDate" class="form-label">Hạn nộp *</label>
+                            <input asp-for="EndDate" type="date" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                                <label asp-for="IsActive" class="form-check-label">Hoạt động</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Đăng tin</button>
+                <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Company -->
+<div class="modal fade" id="createCompanyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo công ty mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createCompanyForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên công ty *</label>
+                        <input type="text" class="form-control" id="companyName" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="companyDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="companyEmail" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ</label>
+                        <input type="text" class="form-control" id="companyAddress" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createCompany()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Location -->
+<div class="modal fade" id="createLocationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo địa điểm mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createLocationForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên địa điểm *</label>
+                        <input type="text" class="form-control" id="locationName" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createLocation()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Position -->
+<div class="modal fade" id="createPositionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo vị trí mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createPositionForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên vị trí *</label>
+                        <input type="text" class="form-control" id="positionName" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createPosition()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Salary -->
+<div class="modal fade" id="createSalaryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo mức lương mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createSalaryForm">
+                    <div class="mb-3">
+                        <label class="form-label">Mức lương (ví dụ: 10-15 triệu) *</label>
+                        <input type="text" class="form-control" id="salaryRange" required placeholder="10-15 triệu" />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Lương tối thiểu (triệu)</label>
+                                <input type="number" class="form-control" id="salaryMin" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Lương tối đa (triệu)</label>
+                                <input type="number" class="form-control" id="salaryMax" />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createSalary()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Job Category -->
+<div class="modal fade" id="createJobCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo ngành nghề mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createJobCategoryForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên ngành nghề *</label>
+                        <input type="text" class="form-control" id="jobCategoryName" required placeholder="Ví dụ: Công nghệ thông tin" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="jobCategoryDescription" rows="3" placeholder="Mô tả về ngành nghề này"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createJobCategory()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Experience -->
+<div class="modal fade" id="createExperienceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo kinh nghiệm mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createExperienceForm">
+                    <div class="mb-3">
+                        <label class="form-label">Mức kinh nghiệm *</label>
+                        <input type="text" class="form-control" id="experienceLevel" required placeholder="Ví dụ: 1-2 năm, 3-5 năm, Trên 5 năm" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createExperience()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Create Level -->
+<div class="modal fade" id="createLevelModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tạo cấp bậc mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createLevelForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên cấp bậc *</label>
+                        <input type="text" class="form-control" id="levelName" required placeholder="Ví dụ: Nhân viên, Trưởng phòng, Giám đốc" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="createLevel()">Tạo mới</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function createCompany() {
+            const name = document.getElementById('companyName').value.trim();
+            const description = document.getElementById('companyDescription').value.trim();
+            const email = document.getElementById('companyEmail').value.trim();
+            const address = document.getElementById('companyAddress').value.trim();
+
+            if (!name) {
+                alert('Vui lòng nhập tên công ty');
+                return;
+            }
+
+            fetch('@Url.Action("CreateCompany", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `companyName=${encodeURIComponent(name)}&companyDescription=${encodeURIComponent(description)}&companyEmail=${encodeURIComponent(email)}&companyAddress=${encodeURIComponent(address)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('CompanyID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createCompanyModal')).hide();
+                    document.getElementById('createCompanyForm').reset();
+                    alert('Tạo công ty thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo công ty');
+            });
+        }
+
+        function createLocation() {
+            const name = document.getElementById('locationName').value.trim();
+
+            if (!name) {
+                alert('Vui lòng nhập tên địa điểm');
+                return;
+            }
+
+            fetch('@Url.Action("CreateLocation", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `locationName=${encodeURIComponent(name)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('LocationID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createLocationModal')).hide();
+                    document.getElementById('createLocationForm').reset();
+                    alert('Tạo địa điểm thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo địa điểm');
+            });
+        }
+
+        function createPosition() {
+            const name = document.getElementById('positionName').value.trim();
+
+            if (!name) {
+                alert('Vui lòng nhập tên vị trí');
+                return;
+            }
+
+            fetch('@Url.Action("CreatePosition", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `positionName=${encodeURIComponent(name)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('PositionID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createPositionModal')).hide();
+                    document.getElementById('createPositionForm').reset();
+                    alert('Tạo vị trí thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo vị trí');
+            });
+        }
+
+        function createSalary() {
+            const range = document.getElementById('salaryRange').value.trim();
+            const min = document.getElementById('salaryMin').value;
+            const max = document.getElementById('salaryMax').value;
+
+            if (!range) {
+                alert('Vui lòng nhập mức lương');
+                return;
+            }
+
+            fetch('@Url.Action("CreateSalary", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `salaryRange=${encodeURIComponent(range)}&salaryMin=${encodeURIComponent(min || 0)}&salaryMax=${encodeURIComponent(max || 0)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('SalaryID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createSalaryModal')).hide();
+                    document.getElementById('createSalaryForm').reset();
+                    alert('Tạo mức lương thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo mức lương');
+            });
+        }
+
+        function createJobCategory() {
+            const name = document.getElementById('jobCategoryName').value.trim();
+            const description = document.getElementById('jobCategoryDescription').value.trim();
+
+            if (!name) {
+                alert('Vui lòng nhập tên ngành nghề');
+                return;
+            }
+
+            fetch('@Url.Action("CreateJobCategory", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `jobCategoryName=${encodeURIComponent(name)}&jobCategoryDescription=${encodeURIComponent(description)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('JobCategoryID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createJobCategoryModal')).hide();
+                    document.getElementById('createJobCategoryForm').reset();
+                    alert('Tạo ngành nghề thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo ngành nghề');
+            });
+        }
+
+        function createExperience() {
+            const level = document.getElementById('experienceLevel').value.trim();
+
+            if (!level) {
+                alert('Vui lòng nhập mức kinh nghiệm');
+                return;
+            }
+
+            fetch('@Url.Action("CreateExperience", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `experienceLevel=${encodeURIComponent(level)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('ExperienceID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createExperienceModal')).hide();
+                    document.getElementById('createExperienceForm').reset();
+                    alert('Tạo kinh nghiệm thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo kinh nghiệm');
+            });
+        }
+
+        function createLevel() {
+            const name = document.getElementById('levelName').value.trim();
+
+            if (!name) {
+                alert('Vui lòng nhập tên cấp bậc');
+                return;
+            }
+
+            fetch('@Url.Action("CreateLevel", "Jobs")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: `levelName=${encodeURIComponent(name)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const select = document.getElementById('LevelID');
+                    const option = new Option(data.name, data.id, true, true);
+                    select.add(option);
+                    bootstrap.Modal.getInstance(document.getElementById('createLevelModal')).hide();
+                    document.getElementById('createLevelForm').reset();
+                    alert('Tạo cấp bậc thành công!');
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tạo cấp bậc');
+            });
+        }
+    </script>
+}

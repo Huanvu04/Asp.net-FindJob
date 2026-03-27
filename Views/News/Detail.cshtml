@@ -1,0 +1,140 @@
+@using FindJob.Models
+
+@{
+    ViewData["Title"] = "Chi tiết tin tức";
+    
+    // Lấy ID từ route
+    var id = Context.Request.RouteValues["id"]?.ToString();
+    int newsId = 0;
+    int.TryParse(id, out newsId);
+    
+    // Dữ liệu cứng
+    var newsData = new Dictionary<int, News>
+    {
+        {
+            1,
+            new News
+            {
+                NewsID = 1,
+                Title = "10 Kỹ năng cần thiết cho lập trình viên trong năm 2025",
+                Tag = "Công nghệ",
+                Meta = "Cập nhật những kỹ năng mới nhất trong ngành IT",
+                ImageURL = "",
+                Content = @"<p>Năm 2025 đang mang đến nhiều thay đổi trong ngành công nghệ thông tin. Để thành công trong lĩnh vực này, các lập trình viên cần trang bị những kỹ năng mới nhất.</p>
+                <h3>1. Cloud Computing</h3>
+                <p>Kỹ năng làm việc với các nền tảng cloud như AWS, Azure, Google Cloud đang trở nên cực kỳ quan trọng.</p>
+                <h3>2. AI và Machine Learning</h3>
+                <p>Hiểu biết về AI và ML sẽ giúp bạn tạo ra những ứng dụng thông minh hơn.</p>
+                <h3>3. DevOps</h3>
+                <p>Kỹ năng DevOps giúp tối ưu hóa quy trình phát triển và triển khai phần mềm.</p>
+                <h3>4. Security</h3>
+                <p>Bảo mật thông tin là mối quan tâm hàng đầu, kỹ năng security là bắt buộc.</p>
+                <h3>5. Microservices Architecture</h3>
+                <p>Kiến trúc microservices đang là xu hướng phát triển ứng dụng hiện đại.</p>",
+                IsActive = true,
+                CreatedDate = DateTime.Now.AddDays(-5)
+            }
+        },
+        {
+            2,
+            new News
+            {
+                NewsID = 2,
+                Title = "Cách viết CV hiệu quả để thu hút nhà tuyển dụng",
+                Tag = "Kỹ năng",
+                Meta = "Bí quyết tạo CV ấn tượng và chuyên nghiệp",
+                ImageURL = "",
+                Content = @"<p>CV là cánh cửa đầu tiên mở ra cơ hội việc làm. Một CV tốt sẽ giúp bạn nổi bật giữa hàng trăm ứng viên.</p>
+                <h3>1. Cấu trúc rõ ràng</h3>
+                <p>CV nên có cấu trúc logic, dễ đọc với các phần: Thông tin cá nhân, Mục tiêu nghề nghiệp, Kinh nghiệm, Học vấn, Kỹ năng.</p>
+                <h3>2. Định dạng chuyên nghiệp</h3>
+                <p>Chọn font chữ dễ đọc, sử dụng định dạng nhất quán, tránh quá nhiều màu sắc.</p>
+                <h3>3. Tối ưu từ khóa</h3>
+                <p>Sử dụng từ khóa liên quan đến vị trí ứng tuyển để vượt qua hệ thống ATS.</p>
+                <h3>4. Highlight thành tích</h3>
+                <p>Liệt kê thành tích cụ thể với số liệu, ví dụ: 'Tăng doanh thu 30% trong quý 2'.</p>
+                <h3>5. Cập nhật thường xuyên</h3>
+                <p>Luôn cập nhật CV với những kinh nghiệm và kỹ năng mới nhất.</p>",
+                IsActive = true,
+                CreatedDate = DateTime.Now.AddDays(-3)
+            }
+        },
+        {
+            3,
+            new News
+            {
+                NewsID = 3,
+                Title = "Xu hướng tuyển dụng IT tại Việt Nam năm 2025",
+                Tag = "Thị trường",
+                Meta = "Phân tích thị trường việc làm IT hiện tại",
+                ImageURL = "",
+                Content = @"<p>Thị trường IT Việt Nam đang phát triển mạnh mẽ với nhiều cơ hội việc làm hấp dẫn.</p>
+                <h3>1. Nhu cầu tuyển dụng cao</h3>
+                <p>Theo thống kê, nhu cầu tuyển dụng IT tăng 25% so với năm trước, đặc biệt là các vị trí Full-stack Developer, DevOps Engineer.</p>
+                <h3>2. Mức lương cạnh tranh</h3>
+                <p>Mức lương trung bình cho lập trình viên có kinh nghiệm từ 2-5 năm dao động từ 15-30 triệu đồng/tháng.</p>
+                <h3>3. Công nghệ hot</h3>
+                <p>Các công nghệ đang được săn đón: React, Node.js, .NET Core, Python, Java, Cloud Computing.</p>
+                <h3>4. Remote work</h3>
+                <p>Làm việc từ xa đang trở thành xu hướng, nhiều công ty cho phép làm việc hybrid hoặc full remote.</p>
+                <h3>5. Cơ hội phát triển</h3>
+                <p>Ngành IT tại Việt Nam có nhiều cơ hội phát triển với các công ty startup và tập đoàn lớn.</p>",
+                IsActive = true,
+                CreatedDate = DateTime.Now.AddDays(-1)
+            }
+        }
+    };
+    
+    var newsItem = newsId > 0 && newsData.ContainsKey(newsId) ? newsData[newsId] : null;
+}
+
+<div class="container-fluid" style="margin-top: 2rem;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                @if (newsItem != null)
+                {
+                    <article class="main-wrapper">
+                        <h1 class="mb-4" style="color: #28a745;">@newsItem.Title</h1>
+                        
+                        @if (!string.IsNullOrEmpty(newsItem.ImageURL))
+                        {
+                            <div class="mb-4">
+                                <img src="@newsItem.ImageURL" alt="@newsItem.Title" class="img-fluid rounded" style="max-height: 400px; width: 100%; object-fit: cover;">
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(newsItem.Meta))
+                        {
+                            <p class="text-muted mb-3"><i class="fas fa-info-circle me-2"></i>@newsItem.Meta</p>
+                        }
+
+                        @if (!string.IsNullOrEmpty(newsItem.Tag))
+                        {
+                            <div class="mb-3">
+                                <span class="badge bg-success">@newsItem.Tag</span>
+                            </div>
+                        }
+
+                        <div class="jd-content">
+                            @Html.Raw(newsItem.Content)
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-success">
+                                <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                            </a>
+                        </div>
+                    </article>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <p>Không tìm thấy tin tức này.</p>
+                        <a asp-action="Index" class="btn btn-success">Quay lại danh sách</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

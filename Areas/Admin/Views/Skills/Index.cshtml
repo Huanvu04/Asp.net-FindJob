@@ -1,0 +1,91 @@
+@model IEnumerable<string>
+@{
+    ViewData["Title"] = "Quản lý kỹ năng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var skillUsageCount = ViewBag.SkillUsageCount as Dictionary<string, int> ?? new Dictionary<string, int>();
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Quản lý kỹ năng</h1>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" asp-action="Index">
+                <div class="row g-3">
+                    <div class="col-md-10">
+                        <input type="text" name="keyword" class="form-control" placeholder="Tìm kiếm kỹ năng..." value="@ViewBag.Keyword" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-search"></i> Tìm</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Danh sách kỹ năng (@ViewBag.TotalSkills)</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên kỹ năng</th>
+                            <th>Số việc làm sử dụng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int index = 1;
+                        }
+                        @foreach (var skill in Model)
+                        {
+                            var usageCount = skillUsageCount.ContainsKey(skill) ? skillUsageCount[skill] : 0;
+                            <tr>
+                                <td>@index</td>
+                                <td><strong>@skill</strong></td>
+                                <td>
+                                    <span class="badge bg-info">@usageCount</span>
+                                </td>
+                                <td>
+                                    <form asp-action="Delete" method="post" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa kỹ năng này? Tất cả việc làm sử dụng kỹ năng này cũng sẽ bị xóa.');">
+                                        <input type="hidden" name="skillName" value="@skill" />
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i> Xóa
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            index++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (ViewBag.TotalPages > 1)
+            {
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="?page=@i&keyword=@ViewBag.Keyword">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="col-md-6 col-sm-12 col-12">
+    <div class="newsletter">
+        <span class="txt6">Đăng ký nhận bản tin việc làm</span>
+        <form asp-controller="Home" asp-action="Subscribe" method="post" class="input-group frm1">
+            @Html.AntiForgeryToken()
+            <input type="email" name="Email" placeholder="Nhập email của bạn" class="newsletter-email form-control" required>
+            <button type="submit" class="input-group-addon">Gửi</button>
+        </form>
+    </div>
+</div>

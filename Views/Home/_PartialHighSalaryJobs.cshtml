@@ -1,0 +1,73 @@
+@model IEnumerable<FindJob.Models.Job>
+
+<div class="row job-best-salary-inner">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            var strImge = "";
+            var img = item.Company?.CompanyImages?.FirstOrDefault(x => x.IsDefault);
+            if (img != null)
+            {
+                strImge = img.ImageURL;
+            }
+            <div class="col-md-6 job-over-item">
+                <div class="job-inner-over-item">
+                    <div class="thumbnail">
+                        @if (!string.IsNullOrEmpty(strImge))
+                        {
+                            <img src="@strImge" alt="@item.Company?.CompanyName">
+                        }
+                        else
+                        {
+                            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border-radius: 8px;">
+                                @(item.Company?.CompanyName?.Substring(0, Math.Min(2, item.Company.CompanyName?.Length ?? 0)) ?? "JD")
+                            </div>
+                        }
+                    </div>
+                    <div class="content">
+                        <a href="/Jobs/Details/@item.JobID" style="text-decoration: none;">
+                            <div class="job-name">
+                                @item.JobTitle
+                            </div>
+                        </a>
+                        <a href="#company" class="company">
+                            @item.Company?.CompanyName
+                        </a>
+                    </div>
+                    <div class="extra-info">
+                        <p class="salary mt-2"><i class="fa fa-money pr-2"></i>@item.Salary?.SalaryRange</p>
+                        <p class="place"><i class="fa fa-map-marker pr-2"></i>@item.Location?.LocationName</p>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>Không có công việc nào phù hợp.</p>
+    }
+</div>
+
+<style>
+    .job-name {
+        max-width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+        color: #1a1a1a;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    
+    .job-inner-over-item a {
+        text-decoration: none;
+    }
+    
+    .job-inner-over-item a:hover .job-name {
+        color: #28a745;
+    }
+</style>

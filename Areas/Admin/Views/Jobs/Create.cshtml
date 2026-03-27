@@ -1,0 +1,142 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = "Thêm việc làm mới";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Thêm việc làm mới</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label asp-for="JobTitle" class="form-label">Tiêu đề việc làm <span class="text-danger">*</span></label>
+                            <input asp-for="JobTitle" class="form-control" required />
+                            <span asp-validation-for="JobTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="JobDescription" class="form-label">Mô tả công việc</label>
+                            <textarea asp-for="JobDescription" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="JobDescription" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="JobRequirements" class="form-label">Yêu cầu công việc</label>
+                            <textarea asp-for="JobRequirements" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="JobRequirements" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="JobBenefits" class="form-label">Quyền lợi</label>
+                            <textarea asp-for="JobBenefits" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="JobBenefits" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Kỹ năng yêu cầu (phân cách bằng dấu phẩy)</label>
+                            <input type="text" name="skills" id="skills" class="form-control" placeholder="Ví dụ: C#, JavaScript, React, SQL" />
+                            <small class="form-text text-muted">Nhập các kỹ năng, phân cách bằng dấu phẩy</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label asp-for="CompanyID" class="form-label">Công ty</label>
+                            <select asp-for="CompanyID" class="form-select" asp-items="@(ViewBag.Companies as SelectList ?? new SelectList(new List<Company>(), "CompanyID", "CompanyName"))">
+                                <option value="">-- Chọn công ty --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LocationID" class="form-label">Địa điểm</label>
+                            <select asp-for="LocationID" class="form-select" asp-items="@(ViewBag.Locations as SelectList ?? new SelectList(new List<Location>(), "LocationID", "LocationName"))">
+                                <option value="">-- Chọn địa điểm --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PositionID" class="form-label">Vị trí</label>
+                            <select asp-for="PositionID" class="form-select" asp-items="@(ViewBag.Positions as SelectList ?? new SelectList(new List<Position>(), "PositionID", "PositionName"))">
+                                <option value="">-- Chọn vị trí --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SalaryID" class="form-label">Mức lương</label>
+                            <select asp-for="SalaryID" class="form-select" asp-items="@(ViewBag.Salaries as SelectList ?? new SelectList(new List<Salary>(), "SalaryID", "SalaryRange"))">
+                                <option value="">-- Chọn mức lương --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ExperienceID" class="form-label">Kinh nghiệm</label>
+                            <select asp-for="ExperienceID" class="form-select" asp-items="@(ViewBag.Experiences as SelectList ?? new SelectList(new List<Experience>(), "ExperienceID", "ExperienceLevel"))">
+                                <option value="">-- Chọn kinh nghiệm --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LevelID" class="form-label">Cấp bậc</label>
+                            <select asp-for="LevelID" class="form-select" asp-items="@(ViewBag.Levels as SelectList ?? new SelectList(new List<Level>(), "LevelID", "LevelName"))">
+                                <option value="">-- Chọn cấp bậc --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="JobCategoryID" class="form-label">Danh mục việc làm</label>
+                            <select asp-for="JobCategoryID" class="form-select" asp-items="@(ViewBag.JobCategories as SelectList ?? new SelectList(new List<JobCategory>(), "JobCategoryID", "JobCategoryName"))">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Category_Id" class="form-label">Danh mục</label>
+                            <select asp-for="Category_Id" class="form-select" asp-items="@(ViewBag.Categories as SelectList ?? new SelectList(new List<Category>(), "Id", "Title"))">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EndDate" class="form-label">Hạn nộp hồ sơ <span class="text-danger">*</span></label>
+                            <input asp-for="EndDate" type="date" class="form-control" required />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                                <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input asp-for="IsNow" class="form-check-input" type="checkbox" checked />
+                                <label asp-for="IsNow" class="form-check-label">Hiển thị ngay</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

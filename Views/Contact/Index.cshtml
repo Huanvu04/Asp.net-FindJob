@@ -1,0 +1,131 @@
+@model FindJob.Models.Contact
+
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="contact-wrapper">
+    <div class="container pt-0 pb-2">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-primary">Liên hệ với chúng tôi</h2>
+                    <p class="text-muted">Đừng ngần ngại để lại lời nhắn, chúng tôi sẽ phản hồi sớm nhất.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="info-card p-4 shadow-sm h-100 bg-white">
+                            <h5 class="mb-4 fw-bold">Thông tin liên hệ</h5>
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-phone-alt text-primary mt-1 me-3"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Điện thoại</p>
+                                    <span class="text-muted">0123456789</span>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <i class="fas fa-envelope text-primary mt-1 me-3"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Email</p>
+                                    <a href="mailto:Aleyphuc@gmail.com" class="text-muted text-decoration-none">Aleyphuc@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <i class="fas fa-map-marker-alt text-primary mt-1 me-3"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Địa chỉ</p>
+                                    <span class="text-muted">Thủ Đức, TP. Hồ Chí Minh</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="form-card p-4 p-md-5 shadow-lg bg-white">
+                            @if (TempData["SuccessMessage"] != null)
+                            {
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    @TempData["SuccessMessage"]
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            }
+
+                            <form asp-action="Index" method="post">
+                                @Html.AntiForgeryToken()
+                                
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Name" class="form-control border-0 bg-light" id="floatName" placeholder="Họ và tên" required>
+                                    <label for="floatName" class="text-muted">Họ và tên *</label>
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Email" type="email" class="form-control border-0 bg-light" id="floatEmail" placeholder="name@example.com" required>
+                                    <label for="floatEmail" class="text-muted">Địa chỉ Email *</label>
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+
+                                <div class="form-floating mb-4">
+                                    <textarea asp-for="Message" class="form-control border-0 bg-light" id="floatMsg" placeholder="Nội dung" style="height: 150px" required></textarea>
+                                    <label for="floatMsg" class="text-muted">Nội dung cần hỗ trợ... *</label>
+                                    <span asp-validation-for="Message" class="text-danger small"></span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow">
+                                    <i class="fas fa-paper-plane me-2"></i> Gửi thông tin
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Nền trang */
+    .contact-wrapper {
+        background: #f4f7fe;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Bo góc cho Card */
+    .info-card, .form-card {
+        border-radius: 16px;
+        border: none;
+    }
+
+    /* Tùy chỉnh input để không bị lệch */
+    .form-control {
+        border-radius: 10px !important;
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+    }
+
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        border: 1px solid #0d6efd !important;
+    }
+
+    /* Hiệu ứng nút bấm */
+    .btn-primary {
+        background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(13, 110, 253, 0.3);
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

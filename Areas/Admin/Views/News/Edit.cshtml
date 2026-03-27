@@ -1,0 +1,51 @@
+@model FindJob.Models.News
+@{
+    ViewData["Title"] = "Sửa tin tức";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Sửa tin tức</h1>
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="NewsID" />
+                <input type="hidden" asp-for="CreatedDate" />
+                <input type="hidden" asp-for="CreatedBy" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Tiêu đề *</label>
+                    <input asp-for="Title" class="form-control" required />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Tag" class="form-label">Tag</label>
+                    <input asp-for="Tag" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Meta" class="form-label">Meta</label>
+                    <input asp-for="Meta" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ImageURL" class="form-label">URL hình ảnh</label>
+                    <input asp-for="ImageURL" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label">Nội dung</label>
+                    <textarea asp-for="Content" class="form-control" rows="10"></textarea>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsActive" class="form-check-label">Hoạt động</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Lưu</button>
+                <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

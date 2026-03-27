@@ -1,0 +1,66 @@
+@model IEnumerable<FindJob.Models.Notification>
+@{
+    ViewData["Title"] = "Thông báo";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Thông báo của tôi</h2>
+        @if (ViewBag.UnreadCount > 0)
+        {
+            <span class="badge bg-danger">@ViewBag.UnreadCount chưa đọc</span>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="list-group">
+                    @foreach (var notification in Model)
+                    {
+                        <div class="list-group-item @(notification.IsRead ? "" : "bg-light")" onclick="markAsRead(@notification.NotificationID, this)">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 @(notification.IsRead ? "text-muted" : "fw-bold")">
+                                    @notification.Title
+                                    @if (!notification.IsRead)
+                                    {
+                                        <span class="badge bg-primary">Mới</span>
+                                    }
+                                </h5>
+                                <small>@notification.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                            <p class="mb-1">@notification.Message</p>
+                            @if (!string.IsNullOrEmpty(notification.Type))
+                            {
+                                <small class="text-muted">Loại: @notification.Type</small>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-center text-muted">Bạn chưa có thông báo nào.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function markAsRead(id, element) {
+        fetch('/Notifications/MarkAsRead', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'id=' + id + '&__RequestVerificationToken=@Html.AntiForgeryToken()'
+        }).then(() => {
+            element.classList.remove('bg-light');
+            element.querySelector('h5').classList.remove('fw-bold');
+            element.querySelector('h5').classList.add('text-muted');
+            const badge = element.querySelector('.badge');
+            if (badge) badge.remove();
+        });
+    }
+</script>

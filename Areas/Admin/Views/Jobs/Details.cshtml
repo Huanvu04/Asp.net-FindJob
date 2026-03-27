@@ -1,0 +1,150 @@
+@model FindJob.Models.Job
+@{
+    ViewData["Title"] = "Chi tiết việc làm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Chi tiết việc làm</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.JobID" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Sửa
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông tin việc làm</h5>
+                </div>
+                <div class="card-body">
+                    <h3>@Model.JobTitle</h3>
+                    <hr />
+                    <div class="mb-3">
+                        <strong>Mô tả công việc:</strong>
+                        <div class="mt-2">@Html.Raw(Model.JobDescription?.Replace("\n", "<br />"))</div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Yêu cầu:</strong>
+                        <div class="mt-2">@Html.Raw(Model.JobRequirements?.Replace("\n", "<br />"))</div>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Quyền lợi:</strong>
+                        <div class="mt-2">@Html.Raw(Model.JobBenefits?.Replace("\n", "<br />"))</div>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.JobApplications != null && Model.JobApplications.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Hồ sơ ứng tuyển (@Model.JobApplications.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Ứng viên</th>
+                                        <th>Email</th>
+                                        <th>SĐT</th>
+                                        <th>Ngày nộp</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var app in Model.JobApplications)
+                                    {
+                                        <tr>
+                                            <td>@app.Applicant?.FullName</td>
+                                            <td>@app.Applicant?.Email</td>
+                                            <td>@app.Applicant?.PhoneNumber</td>
+                                            <td>@app.CreatedDate?.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <a href="@app.Applicant?.CVFilePath" target="_blank" class="btn btn-sm btn-info">
+                                                    <i class="fas fa-file"></i> Xem CV
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Thông tin khác</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <td><strong>Công ty:</strong></td>
+                            <td>@(Model.Company?.CompanyName ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Địa điểm:</strong></td>
+                            <td>@(Model.Location?.LocationName ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vị trí:</strong></td>
+                            <td>@(Model.Position?.PositionName ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mức lương:</strong></td>
+                            <td>@(Model.Salary?.SalaryRange ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kinh nghiệm:</strong></td>
+                            <td>@(Model.Experience?.ExperienceLevel ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cấp bậc:</strong></td>
+                            <td>@(Model.Level?.LevelName ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Danh mục:</strong></td>
+                            <td>@(Model.JobCategory?.CategoryName ?? "N/A")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hạn nộp:</strong></td>
+                            <td>@Model.EndDate.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lượt xem:</strong></td>
+                            <td>@Model.ViewCount</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trạng thái:</strong></td>
+                            <td>
+                                @if (Model.IsActive && Model.IsNow)
+                                {
+                                    <span class="badge bg-success">Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Không hoạt động</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày tạo:</strong></td>
+                            <td>@(Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "N/A")</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
